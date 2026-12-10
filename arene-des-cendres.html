@@ -288,6 +288,35 @@ h1{font-size:clamp(3.9rem,15.4vw,6.6rem)}h1 small{font-size:clamp(1.26rem,5.6vw,
  #roster .hero-class{font-size:.64rem;min-height:1.76rem}
 }
 
+
+/* Espace de sécurité : la transcendance monte, les attaques restent en place. */
+#hud{--trance-clearance:calc(1rem + 19px)}
+.weapons button[data-action="trance"]{margin-bottom:var(--trance-clearance)}
+@media (pointer:coarse),(max-width:760px){
+ #hud{--touch-controls:calc(8rem + var(--trance-clearance))}
+ #hud[data-kit="4"]{--touch-controls:calc(11.85rem + var(--trance-clearance))}
+}
+@media (max-height:440px){
+ #hud{--trance-clearance:calc(.8rem + 19px)}
+}
+
+/* Couleurs des commandes uniquement : les effets et les attaques ne changent pas. */
+.weapons button[data-action]{--hud-accent:var(--c);border-color:color-mix(in srgb,var(--hud-accent) 76%,#68576b)}
+.weapons button[data-action="sword"],.weapons button[data-action="blade"]{--hud-accent:#e79aa4}
+.weapons button[data-action="axe"],.weapons button[data-action="waraxe"]{--hud-accent:#edab82}
+.weapons button[data-action="guard"]{--hud-accent:#8dc7ff}
+.weapons button[data-action="bow"]{--hud-accent:#ecc882}
+.weapons button[data-action="burst"]{--hud-accent:#ffe175}
+.weapons button[data-action="magic"]{--hud-accent:#c7a6ff}
+.weapons button[data-action="dodge"],.weapons button[data-action="mizuDodge"],.weapons button[data-action="flank"]{--hud-accent:#9ae58e}
+.weapons button[data-action] .weapon-icon{color:var(--hud-accent)}
+.weapons button[data-action] i{background:color-mix(in srgb,var(--hud-accent) 22%,#332c3d)}
+.weapons button[data-action].held{border-color:var(--hud-accent);background:color-mix(in srgb,var(--hud-accent) 29%,#1d1723)}
+.weapons button[data-action="trance"]{--hud-accent:#ff6b81;border-color:#f47689;background:#271823}
+.weapons button[data-action="trance"][data-state="ready"]{border-color:#ff7f8e;box-shadow:0 0 11px #ff5b7448}
+.weapons button[data-action="trance"][data-state="active"]{border-color:#ffb1ba;box-shadow:0 0 15px #ff5b7472}
+.weapons button[data-action="trance"][data-state="active"] i{background:color-mix(in srgb,var(--hud-accent) 33%,#34203d)}
+.weapons button[data-action="trance"][data-state="recharge"]{--hud-accent:#e594a2;border-color:#a65d70;box-shadow:none}
 </style>
   
 </head>
