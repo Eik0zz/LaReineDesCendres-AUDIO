@@ -1,86 +1,732 @@
-<!DOCTYPE html>
-<html lang="fr" data-track="nothing-to-me">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OBSIDIA / FUTURE AUDIO</title>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111019"><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Partie I, Obsidia. Édition de lecture illustrée et musicale de La Reine des Cendres, par Eik0z.">
+<title>Obsidia · La Reine des Cendres</title>
+<link rel="preload" href="media/cormorant.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="media/comfortaa.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="obsidia-gothique.css?v=12">
+<link rel="stylesheet" href="locale.css?v=14">
+<script src="story-en.js?v=14" defer></script>
+<script src="locale.js?v=14" defer></script>
+<script src="reader.js?v=14" defer></script>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}html,body{width:100%;min-height:76px;margin:0;background:transparent;font-family:Inter,'Segoe UI',Arial,sans-serif;overflow:hidden}
-#deck{--violet:#a770ff;--pink:#ff56b9;--cyan:#62e5ff;position:relative;isolation:isolate;width:100%;max-width:400px;height:76px;color:#f9eeff;overflow:hidden;border-radius:9px;background:linear-gradient(118deg,#0a0c20,#181029 54%,#080d1d);border:1px solid #6c4595;box-shadow:inset 0 0 12px #ad4eff35,0 0 0 1px #100f26}
-#deck:before{content:"";position:absolute;inset:-45%;z-index:-1;background:conic-gradient(from 0deg at 50% 50%,#691be200,#e9379718 18%,#38d2ff1e 29%,#783ae500 42%,#d334951b 57%,#3c8cfb1b 74%,#691be200 92%);animation:spin 12s linear infinite}
-#deck:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:8;border-radius:9px;box-shadow:inset 0 0 0 1px #d782ff2f,inset 0 0 14px #af38e72f}
-@keyframes spin{to{transform:rotate(360deg)}}
-.edge{position:absolute;z-index:9;pointer-events:none;height:2px;left:12px;right:12px;top:0;background:linear-gradient(90deg,transparent,#ff56b9,#7ed6ff,#b55dff,transparent);background-size:180% 100%;animation:edgeflow 4s linear infinite;box-shadow:0 0 6px #e54bff,0 0 11px #8658ff}
-.edge.bottom-edge{top:auto;bottom:0;left:20px;right:20px;opacity:.72;animation-direction:reverse}
-@keyframes edgeflow{0%{background-position:150% 0}100%{background-position:-120% 0}}
-/* Holographic portraits: image-based, never old SVG sprites */
-.scene{position:absolute;inset:2px 4px 33px;overflow:hidden;border-radius:5px 5px 0 0;background:repeating-linear-gradient(90deg,transparent 0 21px,#ba49dd09 21px 22px),linear-gradient(180deg,#19132c7d,#09102435)}
-.scene:before{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(0deg,#110b29dd,transparent);z-index:6;pointer-events:none}
-.city{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 13px,#df4bba14 13px 15px,transparent 15px 32px,#4cbaef16 32px 34px);opacity:.7;mask-image:linear-gradient(0deg,#000,transparent);pointer-events:none}
-.portraits{position:absolute;top:-6px;bottom:-3px;left:50%;width:275px;transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end;gap:2px;z-index:3;pointer-events:none}
-.character{position:relative;width:50px;height:45px;overflow:hidden;flex:none;clip-path:polygon(10% 0,90% 0,100% 16%,100% 100%,0 100%,0 16%);background:#151126;transform-origin:center bottom;animation:levitate 3.3s ease-in-out infinite;filter:drop-shadow(0 0 3px #aa5aff)}
-.character img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 19%;filter:saturate(1.17) contrast(1.06)}
-.character:after{content:"";position:absolute;inset:0;border:1px solid #d485ff72;box-shadow:inset 0 0 8px #7d38dd70;pointer-events:none}
-.character:nth-child(1){width:44px;height:36px;opacity:.91;animation-delay:-.4s}
-.character:nth-child(2){height:41px;animation-delay:-1.3s}
-.character:nth-child(3){width:60px;height:49px;z-index:2;clip-path:polygon(10% 0,90% 0,100% 14%,100% 100%,0 100%,0 14%);filter:drop-shadow(0 0 6px #b56eff)}
-.character:nth-child(3):after{border-color:#b9b4ff;box-shadow:inset 0 0 12px #665dff88}
-.character:nth-child(4){height:41px;animation-delay:-2s}
-.character:nth-child(5){width:44px;height:36px;opacity:.92;animation-delay:-.9s}
-@keyframes levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.3px)}}
-.hud-left,.hud-right{position:absolute;z-index:4;top:7px;font-size:6px;font-weight:750;letter-spacing:1.3px;color:#9be8ff;opacity:.75;text-shadow:0 0 5px #62e5ff;pointer-events:none}
-.hud-left{left:8px}.hud-right{right:8px;text-align:right;color:#edabff;text-shadow:0 0 5px #fb69ff}
-.hud-left i,.hud-right i{display:block;height:1px;width:33px;background:linear-gradient(90deg,#44dcff,transparent);margin-top:4px;box-shadow:0 0 6px #31deff}
-.hud-right i{margin-left:auto;background:linear-gradient(270deg,#ff5fcc,transparent);box-shadow:0 0 6px #ff5fcc}
-.beam{position:absolute;z-index:5;pointer-events:none;top:-4px;left:-35%;width:30%;height:42px;transform:skewX(-25deg);background:linear-gradient(90deg,transparent,#ff5ac018,#7cc6ff24,transparent);animation:scan 5.3s ease-in-out infinite}
-@keyframes scan{0%{left:-30%}100%{left:130%}}
-.wave{position:absolute;z-index:6;bottom:2px;left:50%;transform:translateX(-50%);height:7px;display:flex;align-items:end;gap:2px;opacity:.72}
-.wave b{width:2px;height:2px;background:#ff87de;box-shadow:0 0 5px #ff56cf;border-radius:2px;animation:wave .65s ease-in-out infinite alternate;animation-play-state:paused}
-.wave b:nth-child(2n){animation-delay:-.21s;background:#7bc8ff}.wave b:nth-child(3n){animation-delay:-.48s}
-#deck.playing .wave b{animation-play-state:running}
-@keyframes wave{to{height:7px}}
-.console{position:absolute;bottom:3px;left:5px;right:5px;height:29px;display:flex;align-items:center;gap:6px;z-index:7;background:linear-gradient(180deg,#0d1023f5,#130d20fb);border-top:1px solid #ba67ff55;padding:0 4px;border-radius:0 0 6px 6px;box-shadow:0 -4px 12px #ae53ff15}
-button{cursor:pointer;color:#fbe9ff;touch-action:manipulation}
-.play{flex:0 0 25px;width:25px;height:25px;border-radius:7px;border:1px solid #f47cdb88;background:linear-gradient(145deg,#9a3aa7,#3e225f);box-shadow:0 0 8px #dd52de70,inset 0 0 7px #f2a6ff3c;display:grid;place-items:center;font-size:13px;line-height:1}
-.play:hover{box-shadow:0 0 12px #f76bdf}
-.middle{min-width:0;flex:1;height:26px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.meta{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:4px}
-.title{font-size:10px;font-weight:800;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 5px #ce6bff6e}
-.time{font-size:8px;white-space:nowrap;color:#d0bce5;font-variant-numeric:tabular-nums}
-.sliders{display:flex;align-items:center;gap:6px;min-width:0}
-input[type=range]{appearance:none;-webkit-appearance:none;outline:none;border:0;cursor:pointer;margin:0;touch-action:pan-x}
-.seek{height:4px;min-width:20px;width:100%;flex:1;border-radius:10px;background:linear-gradient(90deg,#ff62c3 0%,#987bff var(--progress,0%),#403453 var(--progress,0%));box-shadow:0 0 6px #b34bed3c}
-.volume{height:4px;min-width:0;flex:1;border-radius:10px;background:linear-gradient(90deg,#ff62c3 0%,#987bff var(--vol,45%),#403453 var(--vol,45%))}
-.seek::-webkit-slider-thumb,.volume::-webkit-slider-thumb{appearance:none;background:#fff5ff;border:0;border-radius:50%;height:7px;width:7px;box-shadow:0 0 5px #ff7ff0}
-.seek::-moz-range-thumb,.volume::-moz-range-thumb{background:#fff5ff;border:0;border-radius:50%;height:7px;width:7px;box-shadow:0 0 5px #ff7ff0}
-.volume-wrap{display:flex;align-items:center;gap:3px;width:63px;flex:0 0 63px}
-.volume-wrap svg{width:11px;height:11px;flex:none;color:#bdc6ff}
-.loop{width:24px;height:24px;flex:0 0 24px;border-radius:6px;border:1px solid #a65ecb55;background:#261636;display:grid;place-items:center;font-size:20px;line-height:1;color:#8a759b}
-.loop.on{color:#fac2ff;border-color:#ca76ff;box-shadow:inset 0 0 6px #dc73ff66,0 0 6px #d063ff50}
-@media(max-width:280px){.portraits{width:220px}.character{width:40px}.character:nth-child(1),.character:nth-child(5){width:33px}.character:nth-child(3){width:50px}.hud-left,.hud-right{display:none}.console{gap:4px}.volume-wrap{width:48px;flex-basis:48px}.time{font-size:7px}}
-@media(prefers-reduced-motion:reduce){#deck:before,.edge,.character,.beam,.wave b{animation-duration:15s}}
-</style></head><body>
-<div id="deck" role="group" aria-label="Lecteur audio Obsidia Nothing to me">
- <div class="edge"></div><div class="edge bottom-edge"></div>
- <div class="scene"><div class="city"></div><div class="hud-left">OBSIDIA<i></i></div><div class="hud-right">2654<i></i></div>
- <div class="portraits"><div class="character" title="Aren"><img src="aren.webp" alt="Aren"></div><div class="character" title="Nox"><img src="nox.webp" alt="Nox"></div><div class="character" title="Eiko"><img src="eiko.webp" alt="Eiko"></div><div class="character" title="Void"><img src="void.webp" alt="Void"></div><div class="character" title="Carol"><img src="carol.webp" alt="Carol"></div></div>
- <div class="beam"></div><div class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
- <div class="console"><button class="play" id="play" aria-label="Lecture">▶</button><div class="middle"><div class="meta"><span class="title">Nothing to me...</span><span class="time" id="time">0:00 / 0:00</span></div><div class="sliders"><input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Position dans la musique"><div class="volume-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5a10 10 0 0 1 0 14"/></svg><input class="volume" id="volume" type="range" min="0" max="100" value="45" aria-label="Volume sonore"></div></div></div><button class="loop on" id="loop" aria-label="Lecture en boucle activée" aria-pressed="true">↻</button></div>
- <audio id="audio" preload="metadata" loop src="nothing-to-me.mp3"></audio>
-</div>
-<script>
-(()=>{
-const player=document.getElementById('deck'),audio=document.getElementById('audio'),play=document.getElementById('play'),loop=document.getElementById('loop'),seek=document.getElementById('seek'),volume=document.getElementById('volume'),time=document.getElementById('time');
-const playerId=document.documentElement.dataset.track||'nothing-to-me';
-function changeVolume(){const v=Number(volume.value);audio.volume=v/100;volume.style.setProperty('--vol',v+'%');volume.setAttribute('aria-valuetext',v+' pour cent')}
-volume.oninput=changeVolume;changeVolume();audio.loop=true;
-let channel=null;try{channel=new BroadcastChannel('obsidia-music-exclusive-v1');channel.onmessage=e=>{const m=e.data;if(m&&m.type==='obsidia-play'&&m.player!==playerId&&!audio.paused)audio.pause()}}catch(e){}
-window.addEventListener('storage',e=>{if(e.key==='obsidia-current-track'&&e.newValue&&e.newValue!==playerId&&!audio.paused)audio.pause()});
-function announce(){channel?.postMessage({type:'obsidia-play',player:playerId});try{localStorage.setItem('obsidia-current-track',playerId)}catch(e){}}
-const fmt=s=>Number.isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
-function update(){const dur=Number.isFinite(audio.duration)?audio.duration:0;seek.value=dur?Math.round(audio.currentTime/dur*1000):0;seek.style.setProperty('--progress',seek.value/10+'%');time.textContent=fmt(audio.currentTime)+' / '+fmt(dur)}
-play.onclick=async()=>{if(audio.paused){try{await audio.play()}catch(e){console.error('Lecture impossible',e)}}else audio.pause()};
-audio.onplay=()=>{announce();player.classList.add('playing');play.textContent='Ⅱ';play.setAttribute('aria-label','Pause')};
-audio.onpause=()=>{player.classList.remove('playing');play.textContent='▶';play.setAttribute('aria-label','Lecture')};
-audio.ontimeupdate=audio.onloadedmetadata=update;
-loop.onclick=()=>{audio.loop=!audio.loop;loop.classList.toggle('on',audio.loop);loop.setAttribute('aria-pressed',String(audio.loop));loop.setAttribute('aria-label',audio.loop?'Lecture en boucle activée':'Lecture en boucle désactivée')};
-seek.oninput=()=>{if(Number.isFinite(audio.duration)) audio.currentTime=Number(seek.value)/1000*audio.duration;update()};update();
-})();
-</script></body></html>
+.hero-title-line{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:clamp(.85rem,2.1vw,1.8rem);row-gap:.7rem}
+.hero-title-line .hero-arena{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin:0 0 .35rem;padding:.45rem .75rem;max-width:100%;border:1px solid #74ecfa;border-radius:4px;background:linear-gradient(115deg,#102634,#150f29);color:#eafaff;text-decoration:none;font:700 .78rem/1.3 var(--signal,system-ui);letter-spacing:.045em;box-shadow:0 0 14px #54dbea50}
+.hero-title-line .hero-arena svg{flex:none;color:#91f5ff}
+.hero-title-line .hero-arena:hover,.hero-title-line .hero-arena:focus-visible{outline:2px solid #adf8fe;outline-offset:3px;background:#1f3651}
+@media(max-width:620px){.hero-title-line{display:block}.hero-title-line .hero-arena{margin:.65rem 0 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#start-reading">Aller au bouton de lecture</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="header"><div class="header-wrap">
+ <a href="#accueil" class="wordmark"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M14 2 24 14 14 26 4 14 14 2Zm0 6 5 6-5 6-5-6 5-6Z"/><path d="M14 2v3m0 18v3M4 14h3m14 0h3"/></svg> <span>LA REINE <small>DES CENDRES</small></span></a>
+</div><div id="mobile-audio"></div>
+</header>
+<main id="accueil">
+ <section class="hero" aria-labelledby="titre">
+  <div class="hero-panorama">
+   <img id="scene-original" src="media/entree-obsidia.webp" width="1280" height="854" alt="Nox et Void surplombent Obsidia. La lune domine le palais et les néons éclairent la cité." fetchpriority="high">
+   <div class="hero-scrim" aria-hidden="true"></div>
+  </div>
+  <div class="hero-inner">
+   <p class="overline hero-kicker">PARTIE I <i> / </i> AN 2654</p>
+   <div class="hero-title-line">
+    <h1 id="titre"><span>La Reine</span><em>des Cendres</em></h1>
+    <a class="hero-arena" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/arene-des-cendres.html" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 8h9a4 4 0 0 1 4 3l1.2 4.5a2.1 2.1 0 0 1-3.5 2l-2.5-2.1H8.3l-2.5 2.1a2.1 2.1 0 0 1-3.5-2L3.5 11a4 4 0 0 1 4-3Z"/><path d="M8 10.5v4m-2-2h4m5.5 0h1m1.5 1.4h1"/></svg><span>L’Arène des Cendres</span></a>
+   </div>
+   <div class="hero-loc"><b>OBSIDIA</b><i></i></div>
+   <p class="hero-quote">On disait que le monde était mort deux fois.</p>
+   <div class="hero-actions entry-launch"><button type="button" class="primary launch-prologue" id="start-reading" aria-controls="reading-area" aria-expanded="false" hidden><span>Commencer</span><strong>Le prologue</strong></button><button type="button" class="language-switch" id="language-switch" aria-label="Lire en anglais" hidden><span data-language="fr" aria-hidden="true">FR</span><span class="language-separator" aria-hidden="true">/</span><span data-language="en" aria-hidden="true">EN</span></button><noscript><a class="primary" href="#prologue">Lire le prologue</a></noscript></div>
+   <span class="hero-credit">Eik0z</span>
+   <img class="content-advisory" src="media/avertissement-16.png" width="660" height="134" alt="+16. Explicit Content : dépression, langage grossier et peur psychologique.">
+  </div>
+  <a class="view-art hero-view" href="media/entree-obsidia.webp">Voir l’image en grand<img src="media/entree-obsidia.webp" alt="Nox et Void face à Obsidia, de nuit." hidden></a>
+ </section>
+ <aside class="royal-note" aria-label="Message de la reine d’Obsidia">
+  <span class="royal-seal" aria-hidden="true"></span>
+  <blockquote><p>« Entre. La première mélodie t’attend au seuil d’Obsidia. Les suivantes te trouveront en chemin. »</p><footer>Eiko, reine d’Obsidia</footer></blockquote>
+ </aside>
+ <div class="reading-grid" id="reading-area"><aside class="rail" aria-label="Suivre la lecture">
+  <div class="rail-inner neon-frame"><span class="overline">OBSIDIA · I</span>
+   <div class="text-controls" aria-label="Taille du texte"><button type="button" data-size="-1" aria-label="Réduire le texte">A−</button><button type="button" data-size="1" aria-label="Agrandir le texte">A+</button></div>
+  </div>
+ </aside>
+ <div class="reader" id="recit"><article class="chapter" id="prologue" data-chapter="Prologue"><div class="chapter-title neon-frame"><p class="overline">OUVERTURE <span></span></p><h2 tabindex="-1">Prologue</h2></div><section class="cue neon-frame" id="musique-1" aria-label="Lecteur : VØIDGLiTCH" data-song="VØIDGLiTCH" data-src="https://eik0zz.github.io/LaReineDesCendres-AUDIO/voidglitch.mp3"><div class="cue-top"><span class="overline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"/></svg> BANDE-SON <i>01 / 06</i></span><div class="portraits"><span class="portrait-frame portrait-aren"><img src="media/aren.webp" width="44" height="44" loading="lazy" alt="Aren"></span><span class="portrait-frame portrait-nox"><img src="media/nox.webp" width="44" height="44" loading="lazy" alt="Nox"></span><span class="portrait-frame portrait-eiko"><img src="media/eiko.webp" width="44" height="44" loading="lazy" alt="Eiko"></span><span class="portrait-frame portrait-void"><img src="media/void.webp" width="44" height="44" loading="lazy" alt="Void"></span><span class="portrait-frame portrait-carol"><img src="media/carol.webp" width="44" height="44" loading="lazy" alt="Carol"></span></div></div><div class="cue-body">
+<a class="player-play" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/voidglitch.html" aria-label="Lire VØIDGLiTCH"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><div class="song"><h3>VØIDGLiTCH</h3><div class="trackbar"><input aria-label="Position dans VØIDGLiTCH" type="range" min="0" max="1" value="0" step=".1" data-seek disabled><span data-time>0:00</span></div></div><button class="repeat" type="button" aria-label="Lecture en boucle" aria-pressed="true" data-loop title="Lecture en boucle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 9 3-3 3 3m12 6-3 3-3-3M6 6h11a3 3 0 0 1 3 3m-2 9H7a3 3 0 0 1-3-3"/></svg></button>
+</div><small data-error hidden>Le titre ne s’est pas chargé. <a href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/voidglitch.html">Ouvrir le lecteur d’origine</a></small></section><p data-original class="story-line"><em>On disait que le monde était mort deux fois.</em></p>
+<p data-original class="story-line"><em>La première fois, l&#x27;humanité avait été victime de sa propre grandeur.</em></p>
+<p data-original class="story-line"><em>Autrefois, les hommes avaient bâti des cités dont les tours semblaient toucher les nuages. Ils avaient inventé des machines capables de penser, traversé des distances autrefois inimaginables et repoussé les limites de ce qu&#x27;ils croyaient possible.</em></p>
+<p data-original class="story-line"><em>Ils avaient appris à façonner le monde selon leurs ambitions.</em></p>
+<p data-original class="story-line"><em>Mais jamais à se satisfaire de ce qu&#x27;ils possédaient.</em></p>
+<p data-original class="story-line"><em>Les nations avaient grandi, les rivalités avec elles. Chaque découverte promettait un avenir meilleur, mais offrait aussi de nouvelles façons de détruire. Les hommes avaient fini par retourner leurs plus grandes créations les uns contre les autres, persuadés que leur puissance suffirait toujours à les protéger.</em></p>
+<p data-original class="story-line"><em>Puis vint le jour où quelque chose céda...</em></p>
+<p data-original class="story-line"><em>La guerre avait laissé des continents dévastés, des métropoles éventrées et des terres où plus rien ne poussait. Des machines continuaient d&#x27;exécuter des ordres dont les auteurs avaient disparu, tandis que les dernières traces des anciennes civilisations s&#x27;effaçaient sous les cendres.</em></p>
+<p data-original class="story-line"><em>Les lumières s&#x27;étaient éteintes.</em></p>
+<p data-original class="story-line"><em>Les routes étaient devenues silencieuses.</em></p>
+<p data-original class="story-line"><em>Et les villes, autrefois pleines de vie, n&#x27;abritaient plus que le vent et les souvenirs de ceux qui n&#x27;étaient jamais revenus.</em></p>
+<p data-original class="story-line"><em>Les siècles passèrent.</em></p>
+<p data-original class="story-line"><em>Dans les régions les plus reculées, à l&#x27;écart des grandes civilisations, quelques communautés avaient échappé à la catastrophe. Épargnés par les destructions, leurs habitants avaient poursuivi leur existence, puis entrepris de reconstruire ce que le reste du monde avait perdu, pour eux-mêmes et pour ceux qui marcheraient dans leurs pas.</em></p>
+<p data-original class="story-line"><em>Des villages s&#x27;étaient élevés parmi les ruines. Peu à peu, les habitations s&#x27;étaient multipliées et les anciennes routes avaient retrouvé leurs voyageurs. Les pierres des anciennes civilisations avaient servi à bâtir de nouveaux foyers, et les machines oubliées avaient retrouvé leur place dans un monde qui ne les comprenait plus toujours. </em></p>
+<p data-original class="story-line"><em>La vie avait repris ses droits.</em></p>
+<p data-original class="story-line"><em>Mais quelque chose avait disparu avec les générations.</em></p>
+<p data-original class="story-line"><em>La seconde mort du monde fut plus silencieuse.</em></p>
+<p data-original class="story-line"><em>L&#x27;humanité avait oublié.</em></p>
+<p data-original class="story-line"><em>Elle avait oublié les noms des anciennes nations, les visages de ceux qui les avaient gouvernées et les raisons des guerres qui avaient presque tout emporté.</em></p>
+<p data-original class="story-line"><em>Les souvenirs étaient devenus des histoires.</em></p>
+<p data-original class="story-line"><em>Les histoires, des légendes.</em></p>
+<p data-original class="story-line"><em>Et les légendes avaient fini par se perdre.</em></p>
+<p data-original class="story-line"><em>Il ne restait presque plus personne pour se souvenir que ce monde avait autrefois été beau, ni que ceux qui l&#x27;avaient vu disparaître avaient eux aussi rêvé d&#x27;un avenir meilleur.</em></p>
+<p data-original class="story-line"><em>En l&#x27;an 2654, une nouvelle civilisation s&#x27;élevait sur les cendres de l&#x27;ancienne.</em></p>
+<p data-original class="story-line"><em>Des aventuriers parcouraient les terres dans des armures de métal intelligent. Des véhicules sillonnaient les routes oubliées de l&#x27;ancien monde.</em></p>
+<p data-original class="story-line"><em>Des enseignes lumineuses éclairaient des marchés installés sous des arches centenaires, tandis que les cristaux d&#x27;énergie alimentaient des machines dont certaines avaient traversé les siècles.</em></p>
+<p data-original class="story-line"><em>La magie et la technologie s&#x27;étaient mêlées au fil du temps.</em></p>
+<p data-original class="story-line"><em>Personne ne savait vraiment où s&#x27;arrêtait l&#x27;une et où commençait l&#x27;autre.</em></p>
+<p data-original class="story-line"><em>Au cœur des terres connues se dressait Obsidia, capitale d&#x27;un royaume qui s&#x27;étendait bien au-delà de ses murailles, entre provinces minières, déserts de suie et anciennes terres oubliées.</em></p>
+<p data-original class="story-line"><em>Une immense cité sombre, dominée par un palais dressé sur les hauteurs d&#x27;une formation rocheuse naturelle. Ses tours traversaient les brumes grises et ses quartiers s&#x27;étendaient sous la lumière des néons, jusqu&#x27;aux portes fortifiées qui protégeaient la capitale.</em></p>
+<p data-original class="story-line"><em>De loin, elle semblait froide.</em></p>
+<p data-original class="story-line"><em>Presque sans âme.</em></p>
+<p data-original class="story-line"><em>Pourtant, Obsidia était vivante.</em></p>
+<p data-original class="story-line"><em>Les forges illuminaient les ateliers. Les marchands interpellaient les passants sous leurs enseignes lumineuses. Les véhicules sillonnaient les avenues et traversaient les airs, tandis que, dans les quartiers populaires, des enfants jouaient encore sous le regard bienveillant de leurs parents.</em></p>
+<p data-original class="story-line"><em>La vie avait repris son cours, avec ses joies, ses peines et ses promesses de lendemains meilleurs.</em></p>
+<p data-original class="story-line"><em>Comme si le monde avait oublié qu&#x27;un jour, il avait failli cesser de tourner.</em></p>
+<p data-original class="story-line"><em>Dominant cette immense capitale, le palais royal se dressait au sommet de son promontoire rocheux.</em></p>
+<p data-original class="story-line"><em>Derrière ses hautes murailles vivait une jeune femme dont le nom était connu bien au-delà des frontières du royaume.</em></p>
+<p data-original class="story-line"><em>Beaucoup connaissaient son titre.</em></p>
+<p data-original class="story-line"><em>Mais bien peu connaissaient celle qui le portait.</em></p>
+<p data-original class="story-line"><em>Eiko.</em></p>
+<p data-original class="story-line"><em>La Reine d&#x27;Obsidia.</em></p></article><article class="chapter" id="la-reine" data-chapter="La reine"><div class="chapter-title neon-frame"><p class="overline">ÉPISODE I <span></span></p><h2>La reine</h2></div><section class="cue neon-frame" id="musique-2" aria-label="Lecteur : Delete Myself" data-song="Delete Myself" data-src="https://eik0zz.github.io/LaReineDesCendres-AUDIO/delete-myself.mp3"><div class="cue-top"><span class="overline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"/></svg> BANDE-SON <i>02 / 06</i></span><div class="portraits"><span class="portrait-frame portrait-aren"><img src="media/aren.webp" width="44" height="44" loading="lazy" alt="Aren"></span><span class="portrait-frame portrait-nox"><img src="media/nox.webp" width="44" height="44" loading="lazy" alt="Nox"></span><span class="portrait-frame portrait-eiko"><img src="media/eiko.webp" width="44" height="44" loading="lazy" alt="Eiko"></span><span class="portrait-frame portrait-void"><img src="media/void.webp" width="44" height="44" loading="lazy" alt="Void"></span><span class="portrait-frame portrait-carol"><img src="media/carol.webp" width="44" height="44" loading="lazy" alt="Carol"></span></div></div><div class="cue-body">
+<a class="player-play" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/delete-myself.html" aria-label="Lire Delete Myself"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><div class="song"><h3>Delete Myself</h3><div class="trackbar"><input aria-label="Position dans Delete Myself" type="range" min="0" max="1" value="0" step=".1" data-seek disabled><span data-time>0:00</span></div></div><button class="repeat" type="button" aria-label="Lecture en boucle" aria-pressed="true" data-loop title="Lecture en boucle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 9 3-3 3 3m12 6-3 3-3-3M6 6h11a3 3 0 0 1 3 3m-2 9H7a3 3 0 0 1-3-3"/></svg></button>
+</div><small data-error hidden>Le titre ne s’est pas chargé. <a href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/delete-myself.html">Ouvrir le lecteur d’origine</a></small></section><p data-original class="story-line">La salle du trône était presque vide.</p>
+<p data-original class="story-line">À travers les immenses fenêtres, Obsidia s&#x27;étendait sous un ciel gris, encore chargé des brumes matinales. Des néons de toutes les couleurs éclairaient les rues de la capitale, traçant de longues lignes de lumière entre les tours noires et les quartiers inférieurs.</p>
+<p data-original class="story-line">Eiko était assise sur son trône, un dossier ouvert sur les genoux. Son regard s&#x27;était attardé sur les rues au-delà des vitres, comme si les réponses qu&#x27;elle cherchait pouvaient se trouver quelque part, au milieu de cette ville qu&#x27;elle observait si souvent sans jamais vraiment la parcourir.</p>
+<p data-original class="story-line">Au creux de son col, une fine chaîne retenait un petit pendentif de cristal bleu, dont la forme légèrement incurvée rappelait un pétale. Le bijou reposait contre sa peau, discret parmi les reflets de la salle.</p>
+<p data-original class="story-line">Une révolte avait éclaté dans les quartiers du sud.</p>
+<p data-original class="story-line">Les districts miniers manquaient de cristaux énergétiques.</p>
+<p data-original class="story-line">Trois convois avaient été attaqués sur les routes de l&#x27;est.</p>
+<p data-original class="story-line">Eiko referma lentement le dossier.</p>
+<p data-original class="dialogue">Eiko : « Combien de blessés ? »</p>
+<p data-original class="dialogue">Conseiller : « Vingt-sept, Votre Majesté. Aucun mort. »</p>
+<p data-original class="dialogue">Eiko : « Les attaquants ? »</p>
+<p data-original class="dialogue">Conseiller : « Six capturés. Les autres ont fui. »</p>
+<p data-original class="story-line">Elle resta silencieuse quelques secondes, le regard posé sur les rapports qu&#x27;elle venait de refermer.</p>
+<p data-original class="story-line">Puis elle releva les yeux.</p>
+<p data-original class="dialogue">Eiko : « Qu&#x27;on soigne les prisonniers. »</p>
+<p data-original class="story-line">Le conseiller hésita.</p>
+<p data-original class="dialogue">Conseiller : « Même ceux qui ont attaqué nos convois ? »</p>
+<p data-original class="dialogue">Eiko : « Je n&#x27;ai pas demandé ce que vous en pensiez. »</p>
+<p data-original class="dialogue">Conseiller : « Oui, Votre Majesté. »</p>
+<p data-original class="story-line">Il s&#x27;inclina et quitta la salle.</p>
+<p data-original class="story-line">Les lourdes portes se refermèrent derrière lui.</p>
+<p data-original class="story-line">Le silence reprit sa place.</p>
+<p data-original class="story-line">De chaque côté du trône, deux silhouettes montaient la garde.</p>
+<p data-original class="story-line">À gauche se tenait Nox, drapé dans une armure sombre dont les plaques semblaient absorber la lumière. Son long manteau noir descendait jusqu&#x27;au sol, et son casque entièrement fermé ne laissait rien deviner de son visage. Il demeurait immobile au pied des marches, droit comme une statue que les siècles eux-mêmes n&#x27;auraient pu ébranler.</p>
+<p data-original class="story-line">À droite, Void, il paraissait plus massif encore. Ses épaules imposantes disparaissaient sous d&#x27;épaisses plaques d&#x27;armure, et sa seule présence suffisait à faire hésiter ceux qui s&#x27;approchaient du trône. Son casque ne révélait pas davantage ses traits, laissant à ceux qui croisaient son chemin le soin d&#x27;imaginer ce qu&#x27;il dissimulait.</p>
+<p data-original class="story-line">Ni l&#x27;un ni l&#x27;autre ne parlait.</p>
+<p data-original class="story-line">Dans les bas-quartiers d&#x27;Obsidia, leur silence avait donné naissance à toutes sortes d&#x27;histoires.</p>
+<p data-original class="story-line">On racontait que Nox avait jadis rasé seul une citadelle ennemie, ne laissant derrière lui que des murailles effondrées et des souvenirs que personne n&#x27;osait évoquer.</p>
+<p data-original class="story-line">On jurait que Void avait aspiré la vie et les cris de mille envahisseurs en un seul soupir, transformant leur campement en un cimetière de silence pour préserver la paix de la reine.</p>
+<p data-original class="story-line">Certaines mères invoquaient leurs noms pour terrifier les enfants désobéissants.</p>
+<p data-original class="story-line">Mais les histoires racontées dans les tavernes n&#x27;étaient pas les plus inquiétantes.</p>
+<p data-original class="story-line">Les personnes qui avaient réellement combattu aux côtés des deux gardiens parlaient rarement de leurs exploits.</p>
+<p data-original class="story-line">Ils parlaient de leur silence.</p>
+<p data-original class="story-line">De leur façon de rester parfaitement immobiles avant un combat.</p>
+<p data-original class="story-line">De la manière dont ils traversaient les lignes ennemies sans jamais ralentir.</p>
+<p data-original class="story-line">Et surtout, de cette impression troublante qu&#x27;ils n&#x27;avaient jamais besoin de montrer toute leur force.</p>
+<p data-original class="story-line">À eux deux, ils représentaient la dernière barrière entre la reine et le reste du monde.</p>
+<p data-original class="story-line">Mais quiconque pensait qu&#x27;Eiko dépendait entièrement de leur protection connaissait bien mal la souveraine d&#x27;Obsidia.</p>
+<p data-original class="story-line">Car la jeune reine était elle-même une guerrière redoutable.</p>
+<p data-original class="story-line">Formée au combat bien avant son couronnement, elle avait appris à manier les armes anciennes retrouvées dans les ruines, ainsi que la magie qui leur donnait leur puissance. Sa hache de guerre, massive et imprégnée d&#x27;énergie, pouvait fendre un bouclier sous la violence d&#x27;une seule frappe. Son arc à faisceaux magiques exigeait une tout autre maîtrise : entre ses mains, l&#x27;énergie se condensait en traits lumineux capables d&#x27;atteindre une cible à grande distance.</p>
+<p data-original class="story-line">Rares étaient ceux qui pouvaient lui tenir tête lorsqu&#x27;elle associait ses armes à sa magie. Certains allaient jusqu&#x27;à prétendre qu&#x27;elle serait capable d&#x27;affronter Nox et Void réunis, peut-être même de les vaincre. Eiko ne répondait jamais à ces histoires.</p>
+<p data-original class="story-line">La puissance n&#x27;était pas une chose dont elle aimait se vanter.</p>
+<p data-original class="story-line">Elle n&#x27;aimait ni la violence ni le sang. Et malgré les années passées à maîtriser ses capacités, elle redoutait toujours cette sensation particulière, celle qui l&#x27;envahissait lorsque sa magie semblait lui échapper. Elle possédait la force de protéger son peuple, mais refusait d&#x27;en faire la seule réponse aux difficultés de son royaume.</p>
+<p data-original class="story-line">Eiko se leva.</p>
+<p data-original class="story-line">Elle descendit lentement les marches du trône, traversa la salle et s&#x27;arrêta devant l&#x27;immense baie vitrée.</p>
+<p data-original class="story-line">En contrebas, Obsidia poursuivait sa vie.</p>
+<p data-original class="story-line">Des mécaniciens travaillaient sous les enseignes lumineuses.</p>
+<p data-original class="story-line">Des marchands transportaient des caisses de cristaux.</p>
+<p data-original class="story-line">Des enfants couraient entre les étals, insouciants du monde qui s&#x27;étendait au-delà des murailles.</p>
+<p data-original class="story-line">Eiko posa une main contre la vitre.</p>
+<p data-original class="dialogue">Eiko : « Ils ont l&#x27;air heureux. »</p>
+<p data-original class="story-line">Nox inclina légèrement la tête.</p>
+<p data-original class="dialogue">Eiko : « Je sais. »</p>
+<p data-original class="story-line">Elle resta encore quelques instants à observer les rues.</p>
+<p data-original class="dialogue">Eiko : « C&#x27;est justement ce qui m&#x27;inquiète. »</p>
+<p data-original class="story-line">Une voix familière s&#x27;éleva derrière elle, brisant la gravité de l&#x27;instant.</p>
+<p data-original class="dialogue">???? : « Tu sais que regarder les gens depuis une fenêtre ne compte pas comme une sortie ? »</p>
+<p data-original class="story-line">Eiko ferma les yeux.</p>
+<p data-original class="dialogue">Eiko : « Bonjour, Carol. »</p>
+<p data-original class="story-line">Carol entra sans attendre la moindre permission.</p>
+<p data-original class="story-line">Les gardes ne tentèrent même pas de l&#x27;arrêter.</p>
+<p data-original class="story-line">Elle était probablement la seule personne d&#x27;Obsidia capable de traverser la salle du trône avec une telle désinvolture, comme si les lourdes portes, les armures et les protocole n&#x27;avaient jamais réellement existé.</p>
+<p data-original class="dialogue">Carol : « Tu as encore passé toute la matinée ici. »</p>
+<p data-original class="dialogue">Eiko : « J&#x27;avais du travail. »</p>
+<p data-original class="dialogue">Carol : « Tu as toujours du travail. »</p>
+<p data-original class="dialogue">Eiko : « C&#x27;est le principe d&#x27;être reine. »</p>
+<p data-original class="dialogue">Carol : « Non. Le principe d&#x27;être reine, c&#x27;est aussi de vérifier que ton royaume existe ailleurs que dans des rapports. »</p>
+<p data-original class="story-line">Eiko leva un sourcil.</p>
+<p data-original class="dialogue">Eiko : « Je peux confirmer son existence depuis cette fenêtre. »</p>
+<p data-original class="dialogue">Carol : « Impressionnant. Une véritable exploration. »</p>
+<p data-original class="story-line">Eiko détourna les yeux.</p>
+<p data-original class="story-line">Carol vint se placer à côté d&#x27;elle, contemplant à son tour la ville qui s&#x27;étendait sous les fenêtres.</p>
+<p data-original class="dialogue">Carol : « Tu te souviens quand on était petites ? »</p>
+<p data-original class="dialogue">Eiko : « De quoi ? »</p>
+<p data-original class="dialogue">Carol : « Quand on essayait de sortir du palais par les jardins. »</p>
+<p data-original class="dialogue">Eiko : « Tu essayais. »</p>
+<p data-original class="dialogue">Carol : « Et toi tu me suivais. »</p>
+<p data-original class="dialogue">Eiko : « Parce que tu revenais toujours, tu oubliais toujours quelque chose. »</p>
+<p data-original class="dialogue">Carol : « C&#x27;était stratégique. »</p>
+<p data-original class="dialogue">Eiko : « Tu avais oublié tes chaussures... »</p>
+<p data-original class="dialogue">Carol : « Un détail. »</p>
+<p data-original class="story-line">Eiko la regarda.</p>
+<p data-original class="story-line">Carol sourit.</p>
+<p data-original class="dialogue">Carol : « Tu avais peur de salir ta robe. »</p>
+<p data-original class="dialogue">Eiko : « C&#x27;était une robe royale. »</p>
+<p data-original class="dialogue">Carol : « Elle était déjà couverte de boue. »</p>
+<p data-original class="story-line">Un silence s&#x27;installa.</p>
+<p data-original class="story-line">Le coin des lèvres d&#x27;Eiko bougea légèrement.</p>
+<p data-original class="story-line">Carol le remarqua aussitôt.</p>
+<p data-original class="dialogue">Carol : « Ah. »</p>
+<p data-original class="dialogue">Eiko : « Quoi ? »</p>
+<p data-original class="dialogue">Carol : « Rien. »</p>
+<p data-original class="dialogue">Carol : « Je viens simplement de voir quelque chose de rare. »</p>
+<p data-original class="story-line">Eiko reprit immédiatement son expression habituelle.</p>
+<p data-original class="dialogue">Eiko : « Tu imagines des choses. »</p>
+<p data-original class="dialogue">Carol : « Bien sûr. »</p>
+<p data-original class="story-line">Carol posa doucement son épaule contre celle d&#x27;Eiko.</p>
+<p data-original class="story-line">Le regard toujours tourné vers la ville, la jeune reine avait glissé une main sur son bijou. Ses doigts s&#x27;étaient refermés sur le petit cristal bleu suspendu à sa chaîne, presque machinalement, comme s&#x27;ils en connaissaient la forme depuis toujours.</p>
+<p data-original class="story-line">Carol suivit son geste du regard.</p>
+<p data-original class="dialogue">Carol : « Tu le serres toujours quand tu es inquiète. »</p>
+<p data-original class="dialogue">Eiko : « C&#x27;est un réflexe. »</p>
+<p data-original class="dialogue">Carol : « La nourrice me racontait que, petite, tu hurlais dès qu&#x27;on essayait de te l&#x27;enlever pour te baigner. Tu dormais même le poing fermé dessus. »</p>
+<p data-original class="dialogue">Eiko : « Je ne m&#x27;en souviens pas. »</p>
+<p data-original class="dialogue">Carol : « C&#x27;est un bijou curieux… On dirait un véritable pétale de fleur figé dans la pierre. Tu sais d&#x27;où il vient ? »</p>
+<p data-original class="story-line">Eiko desserra légèrement les doigts, laissant le cristal reposer contre sa peau.</p>
+<p data-original class="dialogue">Eiko : « Non. On m&#x27;a seulement dit qu&#x27;il se trouvait dans mon berceau, la nuit où mes parents ont été tués. »</p>
+<p data-original class="story-line">Carol garda le silence un court instant, puis laissa son regard revenir sur le pendentif.</p>
+<p data-original class="dialogue">Carol : « Il te va bien, en tout cas. Discret, mais résistant. Tout le contraire de ta hache. »</p>
+<p data-original class="story-line">Eiko tourna lentement la tête vers elle.</p>
+<p data-original class="dialogue">Eiko : « Tu compares vraiment un bijou à mon arme ? »</p>
+<p data-original class="dialogue">Carol : « Je fais avec ce que j&#x27;ai sous la main ! »</p>
+<p data-original class="story-line">Eiko secoua légèrement la tête, puis reporta son regard vers les rues en contrebas.</p>
+<p data-original class="dialogue">Carol : « Tu devrais parfois sortir. »</p>
+<p data-original class="dialogue">Eiko : « Pourquoi ? »</p>
+<p data-original class="dialogue">Carol : « Parce que tu vis dans ce palais depuis trop longtemps. Et qu&#x27;un jour, tu vas finir par oublier à quoi ressemble Obsidia autrement qu&#x27;à travers cette fenêtre. »</p>
+<p data-original class="story-line">Eiko ne répondit pas tout de suite.</p>
+<p data-original class="story-line">Elle savait que Carol avait raison. Elle connaissait les rues de sa capitale, les noms de ses quartiers, les difficultés de ses habitants. Pourtant, elle avait fini par observer une grande partie de leur existence à travers des rapports et des fenêtres.</p>
+<p data-original class="story-line">Et c&#x27;était précisément ce qui rendait les paroles de son amie si difficiles à entendre.</p>
+<p data-original class="story-line">À l&#x27;extérieur, les cloches d&#x27;un atelier sonnèrent.</p>
+<p data-original class="story-line">En contrebas du palais, Obsidia poursuivait sa journée. </p>
+<figure class="story-art"><a href="media/salle-du-trone.webp" class="view-art" aria-label="Agrandir : Le palais d’Obsidienne"><img src="media/salle-du-trone.webp" alt="Eiko dans la salle du trône, entre ses deux gardiens." width="1280" height="960" loading="lazy" decoding="async"></a><figcaption>Le palais d’Obsidienne</figcaption></figure></article><article class="chapter" id="celui-qui-arrivait" data-chapter="Celui qui arrivait de loin"><div class="chapter-title neon-frame"><p class="overline">ÉPISODE II <span></span></p><h2>Celui qui arrivait de loin</h2></div><section class="cue neon-frame" id="musique-3" aria-label="Lecteur : Orphan" data-song="Orphan" data-src="https://eik0zz.github.io/LaReineDesCendres-AUDIO/orphan.mp3"><div class="cue-top"><span class="overline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"/></svg> BANDE-SON <i>03 / 06</i></span><div class="portraits"><span class="portrait-frame portrait-aren"><img src="media/aren.webp" width="44" height="44" loading="lazy" alt="Aren"></span><span class="portrait-frame portrait-nox"><img src="media/nox.webp" width="44" height="44" loading="lazy" alt="Nox"></span><span class="portrait-frame portrait-eiko"><img src="media/eiko.webp" width="44" height="44" loading="lazy" alt="Eiko"></span><span class="portrait-frame portrait-void"><img src="media/void.webp" width="44" height="44" loading="lazy" alt="Void"></span><span class="portrait-frame portrait-carol"><img src="media/carol.webp" width="44" height="44" loading="lazy" alt="Carol"></span></div></div><div class="cue-body">
+<a class="player-play" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/orphan.html" aria-label="Lire Orphan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><div class="song"><h3>Orphan</h3><div class="trackbar"><input aria-label="Position dans Orphan" type="range" min="0" max="1" value="0" step=".1" data-seek disabled><span data-time>0:00</span></div></div><button class="repeat" type="button" aria-label="Lecture en boucle" aria-pressed="true" data-loop title="Lecture en boucle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 9 3-3 3 3m12 6-3 3-3-3M6 6h11a3 3 0 0 1 3 3m-2 9H7a3 3 0 0 1-3-3"/></svg></button>
+</div><small data-error hidden>Le titre ne s’est pas chargé. <a href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/orphan.html">Ouvrir le lecteur d’origine</a></small></section><p data-original class="story-line">À plusieurs dizaines de kilomètres d’Obsidia, une ancienne route fendait un désert de suie.</p>
+<p data-original class="story-line">Un jeune homme avançait seul.</p>
+<p data-original class="story-line">Son manteau était couvert de poussière. Ses bottes avaient connu tant de chemins qu’elles n’avaient plus de couleur véritable, et une épée reposait dans son dos, maintenue par une lanière usée.</p>
+<p data-original class="story-line">Il n’avait ni monture, ni escorte, ni emblème.</p>
+<p data-original class="story-line">Seulement quelques provisions et une vieille boussole dont l’aiguille tremblait depuis plusieurs jours.</p>
+<p data-original class="story-line">Il s’arrêta au sommet d’une colline.</p>
+<p data-original class="story-line">Au loin, derrière les brumes grises, les tours noires d’Obsidia commençaient à se dessiner. Même à cette distance, la capitale imposait sa présence, immense silhouette de pierre et d’acier dressée au milieu des terres désolées.</p>
+<p data-original class="story-line">Il l’observa quelques instants.</p>
+<p data-original class="story-line">Puis reprit sa marche.</p>
+<p data-original class="story-line">Il avait passé une grande partie de sa jeune existence sur les routes.</p>
+<p data-original class="story-line">Des années à escorter des convois, à traverser des ruines, à croiser des pillards et à accepter suffisamment de contrats pour avoir appris une chose :</p>
+<p data-original class="story-line">Les légendes racontaient rarement toute la vérité.</p>
+<p data-original class="story-line">Depuis quelque temps, pourtant, un même nom revenait dans les tavernes où il faisait halte.</p>
+<p data-original class="story-line">Eiko.</p>
+<p data-original class="story-line">La Reine d’Obsidia.</p>
+<p data-original class="story-line">Certains disaient qu’elle régnait par la peur.</p>
+<p data-original class="story-line">D’autres prétendaient qu’elle pouvait détruire une armée entière.</p>
+<p data-original class="story-line">Et tous parlaient des deux silhouettes qui l’accompagnaient.</p>
+<p data-original class="story-line">Nox.</p>
+<p data-original class="story-line">Void.</p>
+<p data-original class="story-line">Il n’avait jamais beaucoup aimé les histoires racontées par ceux qui n’avaient rien vu de leurs propres yeux.</p>
+<p data-original class="story-line">Alors, cette fois, il avait décidé d’aller vérifier.</p>
+<p data-original class="story-line">Lorsqu’il atteignit enfin la Porte des Sables, au sud d’Obsidia, quatre gardes braquèrent leurs armes vers lui. </p>
+<p data-original class="dialogue">Capitaine de la garde : « Vous la ! Arrêtez-vous. »</p>
+<p data-original class="story-line">Le jeune homme s’immobilisa et leva lentement les mains.</p>
+<p data-original class="dialogue">???? : « Hé calmez vous, c&#x27;est bon, je suis pacifique. »</p>
+<p data-original class="story-line">Le capitaine examina l’épée qui dépassait de son épaule.</p>
+<p data-original class="dialogue">Capitaine de la garde : « C&#x27;est vrai ça ? Vous portez une épée assez grande pour couper un cheval en deux. »</p>
+<p data-original class="dialogue">???? : « C’est une vieille habitude. »</p>
+<p data-original class="dialogue">Capitaine de la garde : « Nom. »</p>
+<p data-original class="dialogue">Aren : « Aren. »</p>
+<p data-original class="dialogue">Capitaine de la garde : « Motif de votre venue ? »</p>
+<p data-original class="story-line">Aren leva les yeux vers les tours noires du palais, visibles au-dessus des murailles.</p>
+<p data-original class="dialogue">Aren : « Je veux rencontrer votre reine. »</p>
+<p data-original class="story-line">Les gardes échangèrent des regards, puis deux d’entre eux éclatèrent de rire.</p>
+<p data-original class="story-line">Une jeune garde, restée légèrement en retrait, détailla le voyageur avec un sourire amusé.</p>
+<p data-original class="dialogue">Garde : « Il a traversé le désert pour demander une audience à la reine ? J’espère au moins qu’il lui a apporté des fleurs. »</p>
+<p data-original class="story-line">Elle tourna la tête vers son capitaine.</p>
+<p data-original class="dialogue">Garde : « On devrait peut-être lui demander s’il a prévu un discours. »</p>
+<p data-original class="story-line">Le capitaine lui lança un regard en coin.</p>
+<p data-original class="dialogue">Capitaine de la garde : « Tu as terminé ? »</p>
+<p data-original class="dialogue">Garde : « Presque. »</p>
+<p data-original class="dialogue">Capitaine de la garde : « Alors laisse-moi faire mon travail. »</p>
+<p data-original class="story-line">La jeune femme se redressa, sans parvenir à dissimuler complètement son sourire.</p>
+<p data-original class="story-line">Le capitaine reporta son attention sur Aren.</p>
+<p data-original class="dialogue">Capitaine de la garde : « Vous avez rendez-vous ? »</p>
+<p data-original class="dialogue">Aren : « Non. »</p>
+<p data-original class="dialogue">Capitaine de la garde : « Tu veux une audience avec la reine Eiko ? Et au nom de quoi, vagabond ? »</p>
+<p data-original class="story-line">Aren réfléchit un instant.</p>
+<p data-original class="dialogue">Aren : « La curiosité. »</p>
+<p data-original class="story-line">Le capitaine soupira, manifestement partagé entre l’agacement et l’incrédulité.</p>
+<p data-original class="dialogue">Capitaine de la garde : « Vous êtes au courant que des gens sont morts pour beaucoup moins que ça ? Tu sais au moins ce qui arrive aux imprudents qui s’approchent d’elle et de sa garde rapprochée ? Nox et Void ne font pas de prisonniers. »</p>
+<p data-original class="dialogue">Aren : « Oui, j’ai cru comprendre quelque chose comme ça. »</p>
+<p data-original class="dialogue">Capitaine de la garde : « Et vous êtes toujours décidé à entrer ? »</p>
+<p data-original class="dialogue">Aren : « Oui. »</p>
+<p data-original class="story-line">Le capitaine s’apprêtait à lui répondre sèchement, mais quelque chose dans l’attitude du garçon le retint.</p>
+<p data-original class="story-line">Aren ne cherchait pas à provoquer les gardes. Il ne semblait pas davantage impressionné par les armes braquées dans sa direction. Il attendait simplement, les mains toujours levées, avec le calme de quelqu’un qui avait déjà connu des situations autrement désagréables.</p>
+<p data-original class="story-line">Ce calme ne suffisait pas à le rendre digne de confiance.</p>
+<p data-original class="story-line">Le capitaine fit signe à deux gardes.</p>
+<p data-original class="dialogue">Capitaine de la garde : « Fouillez-le. »</p>
+<p data-original class="story-line">Aren se laissa faire sans protester.</p>
+<p data-original class="story-line">Les gardes examinèrent ses affaires, vérifièrent ses provisions et s’assurèrent qu’il ne dissimulait aucune autre arme.</p>
+<p data-original class="story-line">Quelques instants plus tard, ils reculèrent.</p>
+<p data-original class="dialogue">Garde : « C&#x27;est bon cap, rien d’autre. »</p>
+<p data-original class="dialogue">Capitaine de la garde : « L’arme reste ici. »</p>
+<p data-original class="story-line">Aren tourna la tête vers son épée.</p>
+<p data-original class="dialogue">Aren : « Elle a tendance à s’ennuyer quand je la laisse seule. »</p>
+<p data-original class="dialogue">Capitaine de la garde : « Elle survivra. »</p>
+<p data-original class="story-line">La jeune garde étouffa un rire.</p>
+<p data-original class="story-line">Le capitaine ne lui accorda même pas un regard.</p>
+<p data-original class="story-line">Aren remit son épée sans discuter. Après un dernier contrôle, les lourdes portes s’ouvrirent devant lui.</p>
+<p data-original class="story-line">Il entra dans Obsidia.</p>
+<p data-original class="story-line">La capitale était différente de tout ce qu’il avait imaginé.</p>
+<p data-original class="story-line">Des maisons de pierre noire étaient parcourues de câbles lumineux. Des potions fluorescentes s’alignaient sur les étals, et des gardes en armures réactives circulaient parmi des artisans vêtus de tissus traditionnels.</p>
+<p data-original class="story-line">Les rues étaient animées, parfois bruyantes, traversées par des véhicules et des habitants qui semblaient avoir appris à vivre au milieu de cette étrange alliance entre passé et modernité.</p>
+<p data-original class="story-line">Aren atteignit le Bazar d’Or, vaste quartier commerçant où les enseignes se succédaient au-dessus des échoppes et des passages couverts.</p>
+<p data-original class="story-line">Un vieux mécanicien travaillait sur un automate avec un marteau dans une main et une tablette lumineuse dans l’autre.</p>
+<p data-original class="story-line">Plus loin, une femme vendait des fruits à côté d’un ancien distributeur d’énergie dont la carcasse portait les marques de plusieurs siècles d’utilisation.</p>
+<p data-original class="story-line">La ville avait quelque chose de désordonné.</p>
+<p data-original class="story-line">Mais aussi quelque chose de profondément vivant.</p>
+<p data-original class="story-line">Aren marcha longtemps sans chercher immédiatement le palais.</p>
+<p data-original class="story-line">Il regardait les rues.</p>
+<p data-original class="story-line">Écoutait les conversations.</p>
+<p data-original class="story-line">S’arrêtait parfois devant une machine ou une vitrine, simplement pour comprendre ce qu’il avait sous les yeux.</p>
+<p data-original class="story-line">En traversant les Terriers, un quartier populaire aux habitations rapprochées, il découvrit des rues plus modestes, où les habitants se connaissaient suffisamment pour s’interpeller d’une fenêtre à l’autre.</p>
+<p data-original class="story-line">Une patrouille transportait des cristaux vers un générateur public.</p>
+<p data-original class="story-line">Deux ouvriers se disputaient devant une machine qui refusait obstinément de redémarrer.</p>
+<p data-original class="story-line">Une vieille femme vendait des pièces récupérées dans les ruines.</p>
+<p data-original class="story-line">Un enfant courait derrière un petit automate de livraison, sous le regard amusé de quelques voisins.</p>
+<p data-original class="story-line">Obsidia n’était pas une cité paisible.</p>
+<p data-original class="story-line">Mais elle fonctionnait.</p>
+<p data-original class="story-line">Et malgré les tensions dont il avait entendu parler, ses habitants ne semblaient pas passer leurs journées à craindre leur propre reine.</p>
+<p data-original class="story-line">Aren poursuivit son exploration jusqu’aux chemins rocheux qui menaient à la cathédrale. De là, il gagna les abords du palais royal, dont les hautes murailles dominaient une partie de la capitale.</p>
+<p data-original class="story-line">Il leva les yeux.</p>
+<p data-original class="story-line">Deux silhouettes se tenaient sur une passerelle supérieure.</p>
+<p data-original class="story-line">Nox.</p>
+<p data-original class="story-line">Void.</p>
+<p data-original class="story-line">Leurs armures sombres se détachaient à peine de la pierre noire. Même de loin, leur carrure impressionnante et leurs casques entièrement fermés suffisaient à les distinguer des autres gardes.</p>
+<p data-original class="story-line">Ils observaient l’étranger.</p>
+<p data-original class="story-line">Aren s’arrêta.</p>
+<p data-original class="dialogue">Aren : « Hé vous deux ! Vous êtes plus grands que dans les histoires. »</p>
+<p data-original class="story-line">Aucune réponse.</p>
+<p data-original class="story-line">Les deux silhouettes demeurèrent immobiles, sans même lui accorder un signe.</p>
+<p data-original class="dialogue">Aren : « D’accord. »</p>
+<p data-original class="story-line">Cette fois, son sourire s’effaça légèrement.</p>
+<p data-original class="story-line">Il avait rencontré suffisamment de combattants pour reconnaître ceux qui cherchaient à impressionner les autres.</p>
+<p data-original class="story-line">Ces deux-là ne semblaient même pas en avoir besoin.</p>
+<p data-original class="story-line">Les légendes n’avaient probablement pas tout exagéré.</p>
+<p data-original class="story-line">Aren détourna finalement les yeux et redescendit vers les rues de la capitale.</p>
+<p data-original class="story-line">Après avoir traversé plusieurs avenues, il finit par trouver une petite auberge à proximité des ateliers de Vulcain-9, un quartier où le bruit des machines et l’activité des ouvriers semblaient ne jamais vraiment s’interrompre.</p>
+<p data-original class="story-line">La propriétaire le détailla de la tête aux pieds.</p>
+<p data-original class="dialogue">Propriétaire : « Vous comptez rester longtemps ? »</p>
+<p data-original class="dialogue">Aren : « Je ne sais pas. »</p>
+<p data-original class="dialogue">Propriétaire : « Vous comptez payer ? »</p>
+<p data-original class="dialogue">Aren : « Oui. »</p>
+<p data-original class="dialogue">Propriétaire : « Alors vous pouvez rester. »</p>
+<p data-original class="story-line">La chambre était petite.</p>
+<p data-original class="story-line">Le lit grinçait.</p>
+<p data-original class="story-line">La fenêtre donnait sur une ruelle éclairée par un néon qui clignotait sans rythme.</p>
+<p data-original class="story-line">Aren posa son sac.</p>
+<p data-original class="story-line">Pour la première fois depuis plusieurs semaines, il n’avait plus de route devant lui.</p>
+<p data-original class="story-line">Seulement une ville à découvrir.</p>
+<p data-original class="story-line">Le lendemain matin, il chercha du travail.</p>
+<p data-original class="story-line">Un marchand avait besoin d’une escorte pour un convoi à destination des installations minières.</p>
+<p data-original class="story-line">Un habitant cherchait quelqu’un pour retrouver une caisse volée.</p>
+<p data-original class="story-line">Un forgeron lui proposa de transporter des pièces vers un atelier difficile d’accès.</p>
+<p data-original class="story-line">Aren accepta les premiers contrats qu’on voulut bien lui confier.</p>
+<p data-original class="story-line">Avant sa première escorte, il retourna au poste de garde pour faire enregistrer son activité et récupérer son épée. Le capitaine examina le contrat avec méfiance, puis autorisa la restitution de l’arme après un nouveau contrôle.</p>
+<p data-original class="story-line">Aren retrouva ainsi son équipement, non sans avoir essuyé quelques remarques sur son étrange façon de se présenter aux portes d’une capitale.</p>
+<p data-original class="story-line">Il commença alors à travailler dans Obsidia.</p>
+<p data-original class="story-line">Pas pour la reconnaissance.</p>
+<p data-original class="story-line">Simplement parce qu’il fallait bien payer une chambre et manger.</p>
+<p data-original class="story-line">Au fil des jours, il se fit connaître comme un mercenaire fiable.</p>
+<p data-original class="story-line">Il escortait des habitants.</p>
+<p data-original class="story-line">Protégeait des voyageurs.</p>
+<p data-original class="story-line">Aidait parfois les gardes lorsqu’un problème dépassait leurs effectifs.</p>
+<p data-original class="story-line">Il prêtait également main-forte aux ouvriers et aux serviteurs lorsqu’il se trouvait au bon endroit au bon moment.</p>
+<p data-original class="story-line">Il ne cherchait pas particulièrement à attirer l’attention.</p>
+<p data-original class="story-line">Pourtant, dans cette immense capitale où les visages changeaient constamment, le sien commença peu à peu à devenir familier. </p>
+<figure class="story-art"><a href="media/porte-des-sables.webp" class="view-art" aria-label="Agrandir : La Porte des Sables"><img src="media/porte-des-sables.webp" alt="Aren s’entretient avec la garde à la Porte des Sables." width="1280" height="960" loading="lazy" decoding="async"></a><figcaption>La Porte des Sables</figcaption></figure></article><article class="chapter" id="les-ombres" data-chapter="Les ombres d’Obsidia"><div class="chapter-title neon-frame"><p class="overline">ÉPISODE III <span></span></p><h2>Les ombres d’Obsidia</h2></div><p data-original class="story-line">Quelques semaines passèrent.</p>
+<p data-original class="story-line">Aren connaissait désormais plusieurs quartiers d’Obsidia.</p>
+<p data-original class="story-line">Il savait où les marchands vendaient les meilleurs cristaux, quels ateliers pratiquaient les tarifs les plus honnêtes et quels passages il valait mieux éviter une fois la nuit tombée.</p>
+<p data-original class="story-line">Il avait également appris que les portes du palais étaient bien plus difficiles à franchir que les murailles de la capitale.</p>
+<p data-original class="story-line">Mais surtout, il avait compris une chose.</p>
+<p data-original class="story-line">Nox et Void étaient partout où se trouvait la reine.</p>
+<p data-original class="story-line">Il les avait aperçus sur une passerelle, au détour d’une galerie, dans une cour d’entraînement ou simplement immobiles derrière Eiko, lors d’audiences retransmises sur les écrans de la ville.</p>
+<p data-original class="story-line">Ils ne parlaient jamais.</p>
+<p data-original class="story-line">Leur présence suffisait à faire baisser les voix autour d’eux.</p>
+<p data-original class="story-line">Aren les avait déjà croisés plusieurs fois. Mais hormis quelques paroles lancées à distance, il n’avait jamais vraiment cherché à entrer en contact avec eux.</p>
+<p data-original class="story-line">Pas encore.</p>
+<p data-original class="story-line">Pendant ce temps, Eiko poursuivait son quotidien. Elle étudiait les rapports des districts, suivait les problèmes d’approvisionnement, rencontrait les responsables des ateliers et inspectait parfois les défenses de la ville.</p>
+<p data-original class="story-line">Lorsqu’elle parvenait à se libérer de ses obligations, elle retrouvait Carol dans les jardins intérieurs du palais.</p>
+<p data-original class="story-line">Un soir, son amie la trouva assise près d’un bassin de pierre noire.</p>
+<p data-original class="dialogue">Carol : « Tu sais ce que j’ai appris aujourd’hui ? »</p>
+<p data-original class="dialogue">Eiko : « Que tu parles trop ? »</p>
+<p data-original class="dialogue">Carol : « Non. Ça, tu le savais déjà. »</p>
+<p data-original class="story-line">Eiko leva les yeux vers elle.</p>
+<p data-original class="dialogue">Carol : « Il y a un nouveau mercenaire en ville. »</p>
+<p data-original class="dialogue">Eiko : « Il y en a beaucoup. »</p>
+<p data-original class="dialogue">Carol : « Celui-là est différent. »</p>
+<p data-original class="dialogue">Eiko : « Pourquoi ? »</p>
+<p data-original class="dialogue">Carol : « Il travaille pour tout le monde. Les marchands, les ouvriers, les gardes... Il ne refuse presque jamais quand quelqu’un a besoin d’aide. »</p>
+<p data-original class="dialogue">Eiko : « Oui... donc, un mercenaire. »</p>
+<p data-original class="dialogue">Carol : « Il s’appelle Aren. »</p>
+<p data-original class="story-line">Eiko ne répondit pas.</p>
+<p data-original class="dialogue">Carol : « Tu pourrais au moins faire semblant d’être intéressée. »</p>
+<p data-original class="dialogue">Eiko : « Je le suis. »</p>
+<p data-original class="dialogue">Carol : « Vraiment ? »</p>
+<p data-original class="dialogue">Eiko : « Je ne l&#x27;ai même pas encore vu. »</p>
+<p data-original class="dialogue">Carol : « Ça devrait t&#x27;intriguer... quelqu&#x27;un d&#x27;aussi courageux ! Il paraît qu&#x27;il est vraiment pas mal, en plus ! »</p>
+<p data-original class="dialogue">Eiko : « Tu exagères. »</p>
+<p data-original class="story-line">Carol sourit.</p>
+<p data-original class="story-line">Elle savait reconnaître les petits changements chez Eiko, même lorsqu’ils étaient presque invisibles.</p>
+<figure class="story-art"><a href="media/le-jardin.webp" class="view-art" aria-label="Agrandir : Les jardins du palais"><img src="media/le-jardin.webp" alt="Eiko et Carol discutent assises au bord du bassin." width="1280" height="960" loading="lazy" decoding="async"></a><figcaption>Les jardins du palais</figcaption></figure><section class="cue neon-frame" id="musique-4" aria-label="Lecteur : FATEBOUND" data-song="FATEBOUND" data-src="https://eik0zz.github.io/LaReineDesCendres-AUDIO/fatebound.mp3"><div class="cue-top"><span class="overline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"/></svg> BANDE-SON <i>04 / 06</i></span><div class="portraits"><span class="portrait-frame portrait-aren"><img src="media/aren.webp" width="44" height="44" loading="lazy" alt="Aren"></span><span class="portrait-frame portrait-nox"><img src="media/nox.webp" width="44" height="44" loading="lazy" alt="Nox"></span><span class="portrait-frame portrait-eiko"><img src="media/eiko.webp" width="44" height="44" loading="lazy" alt="Eiko"></span><span class="portrait-frame portrait-void"><img src="media/void.webp" width="44" height="44" loading="lazy" alt="Void"></span><span class="portrait-frame portrait-carol"><img src="media/carol.webp" width="44" height="44" loading="lazy" alt="Carol"></span></div></div><div class="cue-body">
+<a class="player-play" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/fatebound.html" aria-label="Lire FATEBOUND"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><div class="song"><h3>FATEBOUND</h3><div class="trackbar"><input aria-label="Position dans FATEBOUND" type="range" min="0" max="1" value="0" step=".1" data-seek disabled><span data-time>0:00</span></div></div><button class="repeat" type="button" aria-label="Lecture en boucle" aria-pressed="true" data-loop title="Lecture en boucle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 9 3-3 3 3m12 6-3 3-3-3M6 6h11a3 3 0 0 1 3 3m-2 9H7a3 3 0 0 1-3-3"/></svg></button>
+</div><small data-error hidden>Le titre ne s’est pas chargé. <a href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/fatebound.html">Ouvrir le lecteur d’origine</a></small></section><p data-original class="story-line">Un autre après-midi, ailleurs dans la capitale, Aren prêta main-forte à deux Gardes qui peinaient à déplacer une caisse de pièces mécaniques.</p>
+<p data-original class="story-line">Il posa son sac.</p>
+<p data-original class="dialogue">Aren : « Vous voulez de l’aide ? »</p>
+<p data-original class="dialogue">Garde : « Si ça ne vous dérange pas. »</p>
+<p data-original class="dialogue">Aren : « Ça dépend. C’est quoi ? »</p>
+<p data-original class="dialogue">Garde : « Des pièces pour les générateurs du palais. »</p>
+<p data-original class="dialogue">Aren : « Pour le palais? Avec plaisir ! »</p>
+<p data-original class="story-line">Ils déplacèrent la caisse ensemble.</p>
+<p data-original class="story-line">Le travail fut terminé en quelques minutes.</p>
+<p data-original class="dialogue">Garde : « Merci. »</p>
+<p data-original class="dialogue">Aren : « Pas de problème. »</p>
+<p data-original class="story-line">Il reprit son chemin.</p>
+<p data-original class="story-line">Quelques mètres plus loin, il sentit une présence et leva les yeux.</p>
+<p data-original class="story-line">Nox se tenait sur une galerie supérieure.</p>
+<p data-original class="story-line">Immobile.</p>
+<p data-original class="story-line">Aren s’arrêta.</p>
+<p data-original class="story-line">Leurs regards se croisèrent, du moins le jeune homme eut-il cette impression derrière la visière impénétrable du gardien.</p>
+<p data-original class="dialogue">Aren : « On dirait qu’on se recroise souvent. »</p>
+<p data-original class="story-line">Nox ne bougea pas.</p>
+<p data-original class="dialogue">Aren : « Je suppose que c’est votre façon de dire bonjour. »</p>
+<p data-original class="story-line">Le gardien se détourna et disparut derrière une colonne.</p>
+<p data-original class="story-line">Aren resta quelques secondes sur place.</p>
+<p data-original class="dialogue">Aren : « Bonne journée à toi aussi... »</p>
+<p data-original class="story-line">Il reprit sa route.</p>
+<p data-original class="story-line">Les jours suivants, Aren continua ses contrats et se familiarisa avec certains gardes du palais. Ils avaient fini par comprendre qu’il n’était pas du genre à chercher les ennuis.</p>
+<p data-original class="story-line">Mais il n’avait toujours pas renoncé à son idée initiale.</p>
+<p data-original class="story-line">Il voulait rencontrer la reine.</p>
+<p data-original class="story-line">Pas parce qu’il rêvait de devenir chevalier.</p>
+<p data-original class="story-line">Pas parce qu’il voulait une place à la cour.</p>
+<p data-original class="story-line">Il voulait simplement savoir qui se trouvait derrière toutes ces histoires.</p>
+<p data-original class="story-line">Une première demande d’audience fut refusée.</p>
+<p data-original class="story-line">Une deuxième resta sans réponse.</p>
+<p data-original class="story-line">Une troisième fut remise à un conseiller qui lui conseilla poliment de patienter.</p>
+<p data-original class="story-line">Aren patienta.</p>
+<p data-original class="story-line">Puis recommença à travailler.</p>
+<p data-original class="story-line">Un soir, près des jardins extérieurs du palais, il croisa Carol.</p>
+<p data-original class="dialogue">Carol : « Hé toi ! Tu essaies toujours de la voir ? »</p>
+<p data-original class="dialogue">Aren : « Oui. »</p>
+<p data-original class="dialogue">Carol : « Pourquoi ? »</p>
+<p data-original class="dialogue">Aren : « Je suis curieux. »</p>
+<p data-original class="dialogue">Carol : « Mauvaise réponse. »</p>
+<p data-original class="dialogue">Aren : « C’est pourtant la vérité. »</p>
+<p data-original class="dialogue">Carol : « Alors garde-la. »</p>
+<p data-original class="dialogue">Aren : « Vous êtes son amie. »</p>
+<p data-original class="dialogue">Carol : « Oui. »</p>
+<p data-original class="dialogue">Aren : « Vous pourriez m’aider. »</p>
+<p data-original class="story-line">Carol le regarda quelques secondes.</p>
+<p data-original class="dialogue">Carol : « Je pourrais. »</p>
+<p data-original class="story-line">Aren attendit.</p>
+<p data-original class="dialogue">Carol : « Mais je ne vais pas le faire. »</p>
+<p data-original class="dialogue">Aren : « Pourquoi ? »</p>
+<p data-original class="dialogue">Carol : « Parce que si tu veux vraiment lui parler, tu finiras par y arriver sans que je te pousse devant elle. »</p>
+<p data-original class="dialogue">Aren : « Vous êtes étonnamment peu coopérative. »</p>
+<p data-original class="dialogue">Carol : « Si tu le dis. »</p>
+<p data-original class="story-line">Elle s’éloigna.</p>
+<p data-original class="story-line">Aren la regarda partir.</p>
+<p data-original class="dialogue">Aren : « Je commence à comprendre pourquoi vous êtes amies. »</p>
+<p data-original class="story-line">Carol se retourna.</p>
+<p data-original class="dialogue">Carol : « J’ai entendu ça ! »</p>
+<p data-original class="story-line">Aren sourit.</p>
+<p data-original class="story-line">Dans les jours qui suivirent, il poursuivit ses services autour du palais : réparer une barricade, accompagner une patrouille, aider des serviteurs à transporter du matériel lorsqu’il passait dans les bonnes cours.</p>
+<p data-original class="story-line">Ce n’était jamais grand-chose.</p>
+<p data-original class="story-line">Mais son visage devenait de plus en plus familier.</p>
+<p data-original class="story-line">Les gardes cessèrent de lui demander son nom. </p></article><article class="chapter" id="la-reine-et-letranger" data-chapter="La reine et l’étranger"><div class="chapter-title neon-frame"><p class="overline">ÉPISODE IV <span></span></p><h2>La reine et l’étranger</h2></div><p data-original class="story-line">Les semaines passèrent encore.</p>
+<p data-original class="story-line">Obsidia avait fini par accepter la présence d’Aren.</p>
+<p data-original class="story-line">Il avait son logement.</p>
+<p data-original class="story-line">Ses contrats.</p>
+<p data-original class="story-line">Ses habitudes.</p>
+<p data-original class="story-line">Quelques connaissances parmi les habitants et les gardes.</p>
+<p data-original class="story-line">Il n’était toujours qu’un mercenaire de passage.</p>
+<p data-original class="story-line">Mais il n’était plus vraiment un inconnu.</p>
+<p data-original class="story-line">Eiko, elle, continuait d’observer sa capitale depuis les hauteurs.</p>
+<p data-original class="story-line">Un matin, elle parcourut les rapports des quartiers inférieurs.</p>
+<p data-original class="story-line">Le nom d’Aren apparut dans plusieurs d’entre eux.</p>
+<p data-original class="story-line">Escorte réussie.</p>
+<p data-original class="story-line">Civils protégés.</p>
+<p data-original class="story-line">Patrouille renforcée.</p>
+<p data-original class="story-line">Matériel livré.</p>
+<p data-original class="story-line">Rien d’exceptionnel.</p>
+<p data-original class="story-line">Eiko referma le dossier.</p>
+<p data-original class="dialogue">Eiko : « Il travaille beaucoup. »</p>
+<p data-original class="story-line">Carol, assise non loin d’elle, leva les yeux.</p>
+<p data-original class="dialogue">Carol : « Qui ça ? »</p>
+<p data-original class="dialogue">Eiko : « Aren. »</p>
+<p data-original class="story-line">Carol sourit immédiatement.</p>
+<p data-original class="dialogue">Eiko : « Ne commence pas. »</p>
+<p data-original class="dialogue">Carol : « Je n’ai rien dit. »</p>
+<p data-original class="dialogue">Eiko : « Ton visage parle pour toi. »</p>
+<p data-original class="dialogue">Carol : « Tu as retenu son nom, finalement. »</p>
+<p data-original class="dialogue">Eiko : « Je lis les rapports. »</p>
+<p data-original class="dialogue">Carol : « Hm hmm. »</p>
+<p data-original class="story-line">Eiko reprit son dossier.</p>
+<p data-original class="dialogue">Eiko : « Il n’a rien fait qui justifie une audience. »</p>
+<p data-original class="dialogue">Carol : « Peut-être qu’il ne veut pas une audience. »</p>
+<p data-original class="dialogue">Eiko : « Alors que veut-il ? »</p>
+<p data-original class="story-line">Carol haussa les épaules.</p>
+<p data-original class="dialogue">Carol : « Ça, tu pourrais lui demander. »</p>
+<p data-original class="story-line">Eiko ne répondit pas.</p>
+<p data-original class="story-line">Dans l’après-midi, Aren reçut un nouveau contrat.</p>
+<p data-original class="story-line">Un groupe de gardes devait traverser une ancienne zone d’entrepôts à l’extérieur des murs intérieurs.</p>
+<p data-original class="dialogue">Responsable de la garde : « Nous devons récupérer des pièces avant la tombée de la nuit. »</p>
+<p data-original class="dialogue">Aren : « Combien d’hommes ? »</p>
+<p data-original class="dialogue">Responsable de la garde : « Quatre. »</p>
+<p data-original class="dialogue">Aren : « Ça devrait aller. »</p>
+<p data-original class="dialogue">Responsable de la garde : « Vous venez avec nous ? »</p>
+<p data-original class="dialogue">Aren : « Si vous payez. »</p>
+<p data-original class="story-line">Le responsable eut un sourire.</p>
+<p data-original class="dialogue">Responsable de la garde : « Je commence à comprendre pourquoi vous êtes toujours en vie. »</p>
+<p data-original class="dialogue">Aren : « M&#x27;ouais ! C&#x27;est pas toujours sans risque... »</p>
+<p data-original class="story-line">La mission fut simple.</p>
+<p data-original class="story-line">Les pièces furent récupérées.</p>
+<p data-original class="story-line">Le groupe revint avant la nuit. </p><section class="cue neon-frame" id="musique-5" aria-label="Lecteur : Perturbator" data-song="Perturbator" data-src="https://eik0zz.github.io/LaReineDesCendres-AUDIO/perturbator.mp3"><div class="cue-top"><span class="overline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"/></svg> BANDE-SON <i>05 / 06</i></span><div class="portraits"><span class="portrait-frame portrait-aren"><img src="media/aren.webp" width="44" height="44" loading="lazy" alt="Aren"></span><span class="portrait-frame portrait-nox"><img src="media/nox.webp" width="44" height="44" loading="lazy" alt="Nox"></span><span class="portrait-frame portrait-eiko"><img src="media/eiko.webp" width="44" height="44" loading="lazy" alt="Eiko"></span><span class="portrait-frame portrait-void"><img src="media/void.webp" width="44" height="44" loading="lazy" alt="Void"></span><span class="portrait-frame portrait-carol"><img src="media/carol.webp" width="44" height="44" loading="lazy" alt="Carol"></span></div></div><div class="cue-body">
+<a class="player-play" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/perturbator.html" aria-label="Lire Perturbator"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><div class="song"><h3>Perturbator</h3><div class="trackbar"><input aria-label="Position dans Perturbator" type="range" min="0" max="1" value="0" step=".1" data-seek disabled><span data-time>0:00</span></div></div><button class="repeat" type="button" aria-label="Lecture en boucle" aria-pressed="true" data-loop title="Lecture en boucle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 9 3-3 3 3m12 6-3 3-3-3M6 6h11a3 3 0 0 1 3 3m-2 9H7a3 3 0 0 1-3-3"/></svg></button>
+</div><small data-error hidden>Le titre ne s’est pas chargé. <a href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/perturbator.html">Ouvrir le lecteur d’origine</a></small></section><p data-original class="story-line">Mais lorsqu’ils approchèrent du palais, un bruit métallique résonna dans une cour secondaire.</p>
+<p data-original class="story-line">Aren se retourna.</p>
+<p data-original class="story-line">Nox se tenait à l’entrée, un long espadon dans une seule main. La pointe de l&#x27;arme effleurait presque les dalles de la cour.</p>
+<p data-original class="story-line">Aren sentit aussitôt l&#x27;atmosphère changer.</p>
+<p data-original class="story-line">Les gardes reculèrent instinctivement.</p>
+<p data-original class="story-line">Aren posa la main sur la garde de son épée, sans encore la dégainer.</p>
+<p data-original class="dialogue">Aren : « Ça tombe bien, c&#x27;est exactement ce que je voulais voir. Un petit entraînement, ça te dit ? »</p>
+<p data-original class="story-line">Nox avança.</p>
+<p data-original class="story-line">Un pas, puis un autre.</p>
+<p data-original class="story-line">Aren céda légèrement du terrain, évaluant la portée de cette lame immense.</p>
+<p data-original class="story-line">Nox s’arrêta.</p>
+<p data-original class="story-line">Aren comprit que le gardien l&#x27;avait entendu. Il ne savait simplement pas encore si cette réponse lui plaisait.</p>
+<p data-original class="dialogue">Aren : « T&#x27;es plutôt balaise, mais ne sois pas si sûr de toi ! »</p>
+<p data-original class="story-line">Le gardien leva lentement son arme. Aren dégaina la sienne.</p>
+<p data-original class="story-line">Les gardes quittèrent la cour.</p>
+<p data-original class="story-line">Aren resta seul face à lui.</p>
+<p data-original class="story-line">Nox abattit son espadon d&#x27;un mouvement si brusque qu&#x27;Aren n&#x27;eut que le temps de se décaler. La lame passa devant lui, soulevant un souffle glacé.</p>
+<p data-original class="story-line">La lame frappa le sol à l&#x27;endroit où il se trouvait une seconde plus tôt.</p>
+<p data-original class="story-line">Une fissure courut sur la pierre.</p>
+<p data-original class="story-line">Aren recula encore, les yeux fixés sur l&#x27;espadon.</p>
+<p data-original class="dialogue">Aren : « Ok... Je ne suis pas certain que ça fasse partie d&#x27;un programme d&#x27;entraînement. » </p>
+<p data-original class="story-line">Nox ramena sa lame dans un mouvement continu et attaqua de nouveau, cette fois à hauteur des épaules.</p>
+<p data-original class="story-line">Aren leva son épée en travers pour dévier le coup plutôt que l&#x27;arrêter de front.</p>
+<p data-original class="story-line">Même ainsi, le choc lui engourdit les doigts jusqu&#x27;aux coudes.</p>
+<p data-original class="story-line">Il pivota sur le côté et tenta une riposte rapide, visant l&#x27;ouverture laissée par le mouvement de Nox.</p>
+<p data-original class="story-line">Le gardien abaissa son espadon juste assez pour lui barrer le passage.</p>
+<p data-original class="story-line">Aren tenta de contourner sa garde.</p>
+<p data-original class="story-line">Nox enchaîna sans lui laisser le temps de reprendre son souffle. Une frappe descendante, puis un revers qui força Aren à se baisser presque jusqu&#x27;au sol. Il réussit à se glisser sur le côté, mais Nox le rejoignit d&#x27;un pas et le repoussa d&#x27;un coup de coude contre une colonne. Aren heurta la pierre de l&#x27;épaule et dut prendre appui pour ne pas tomber.</p>
+<p data-original class="story-line">La douleur lui arracha le sourire. Il reprit néanmoins sa position, essuya du revers de sa manche la poussière sur son visage… et son sourire s&#x27;élargit.</p>
+<p data-original class="dialogue">Aren : « Enfin du répondant ! »</p>
+<p data-original class="story-line">Aren dut se jeter en arrière pour éviter une nouvelle frappe dont Nox arrêta la course à quelques doigts de son flanc.</p>
+<p data-original class="story-line">Il se redressa.</p>
+<p data-original class="story-line">Sous son casque, Nox ne laissait paraître aucun signe d&#x27;effort.</p>
+<p data-original class="dialogue">Aren : « Les histoires ne mentaient donc pas. »</p>
+<p data-original class="story-line">Nox s&#x27;avança encore, sans hâter le pas.</p>
+<p data-original class="story-line">Aren profita du bref espace entre eux pour attaquer à son tour.</p>
+<p data-original class="story-line">Nox dévia la lame d&#x27;un simple mouvement du poignet.</p>
+<p data-original class="story-line">Mais Aren avait déjà changé d&#x27;appui : il feinta sur la droite, puis ramena son épée vers le côté découvert du gardien.</p>
+<p data-original class="story-line">Pour éviter le contact, Nox recula d’un pas.</p>
+<p data-original class="story-line">Un seul.</p>
+<p data-original class="story-line">Aren le vit, et il sourit.</p>
+<p data-original class="dialogue">Aren : « Ça compte ! »</p>
+<p data-original class="story-line">Nox ne répondit pas. Son casque s&#x27;inclina à peine.</p>
+<p data-original class="story-line">Puis il revint sur Aren.</p>
+<p data-original class="story-line">Aren plaça son épée en travers de la trajectoire de l&#x27;espadon.</p>
+<p data-original class="story-line">Le choc le fit glisser sur les dalles.</p>
+<p data-original class="story-line">Il parvint à rester debout, les bras tremblants, mais sa prise tenait encore.</p>
+<p data-original class="story-line">Puis une voix calme s’éleva derrière lui.</p>
+<p data-original class="dialogue">Eiko : « Ça suffit. »</p>
+<p data-original class="story-line">Nox s’arrêta immédiatement.</p>
+<p data-original class="story-line">Aren se retourna.</p>
+<p data-original class="story-line">Pour la première fois, il vit la reine.</p>
+<p data-original class="story-line">Elle se tenait à quelques mètres, vêtue d’une robe sombre aux reflets de dentelle, loin des lourdes parures royales qu’il avait imaginés.</p>
+<p data-original class="story-line">Nox se plaça légèrement sur le côté.</p>
+<p data-original class="story-line">Void apparut derrière Eiko.</p>
+<p data-original class="story-line">Plus massif encore.</p>
+<p data-original class="story-line">Aren resta immobile.</p>
+<p data-original class="story-line">Eiko l’observa.</p>
+<p data-original class="story-line">Elle essayait de comprendre pourquoi le mercenaire avait décidé de provoquer l’un de ses gardiens.</p>
+<p data-original class="dialogue">Eiko : « Vous êtes Aren. »</p>
+<p data-original class="dialogue">Aren : « Oui. »</p>
+<p data-original class="dialogue">Eiko : « Vous êtes celui qui demande à me rencontrer depuis plusieurs semaines. »</p>
+<p data-original class="dialogue">Aren : « C’est exact. »</p>
+<p data-original class="dialogue">Eiko : « Et maintenant vous provoquez Nox. »</p>
+<p data-original class="story-line">Aren jeta un coup d’œil au gardien.</p>
+<p data-original class="dialogue">Aren : « Je dirais plutôt qu’il m’a proposé la conversation. »</p>
+<p data-original class="story-line">Carol, qui venait d’arriver au bout de la galerie, étouffa un rire.</p>
+<p data-original class="story-line">Eiko lui lança un regard.</p>
+<p data-original class="story-line">Carol s’arrêta.</p>
+<p data-original class="story-line">Eiko reporta son attention sur Aren.</p>
+<p data-original class="dialogue">Eiko : « Vous êtes inconscient. »</p>
+<p data-original class="dialogue">Aren : « C’est possible. »</p>
+<p data-original class="dialogue">Eiko : « Vous auriez pu être gravement blessé. »</p>
+<p data-original class="dialogue">Aren : « Je sais. »</p>
+<p data-original class="dialogue">Eiko : « Et pourtant vous êtes encore là. »</p>
+<p data-original class="dialogue">Aren : « Oui. »</p>
+<p data-original class="story-line">Un court silence passa.</p>
+<p data-original class="story-line">Eiko regarda Nox.</p>
+<p data-original class="story-line">Le gardien resta immobile.</p>
+<p data-original class="story-line">Puis elle regarda de nouveau Aren.</p>
+<p data-original class="dialogue">Eiko : « Vous vouliez me rencontrer. »</p>
+<p data-original class="dialogue">Aren : « Oui. »</p>
+<p data-original class="dialogue">Eiko : « Alors pourquoi ? »</p>
+<p data-original class="story-line">Aren réfléchit.</p>
+<p data-original class="dialogue">Aren : « Parce que les gens parlent beaucoup de vous. »</p>
+<p data-original class="dialogue">Eiko : « Et vous voulez savoir si les histoires sont vraies. »</p>
+<p data-original class="dialogue">Aren : « Entre autres. »</p>
+<p data-original class="dialogue">Eiko : « Et maintenant ? »</p>
+<p data-original class="story-line">Aren regarda autour de lui.</p>
+<p data-original class="story-line">Le palais.</p>
+<p data-original class="story-line">Nox.</p>
+<p data-original class="story-line">Void.</p>
+<p data-original class="story-line">Puis la reine.</p>
+<p data-original class="dialogue">Aren : « Je ne sais pas encore. »</p>
+<p data-original class="story-line">Eiko resta silencieuse.</p>
+<p data-original class="story-line">Carol observa son amie.</p>
+<p data-original class="story-line">Elle connaissait ce regard.</p>
+<p data-original class="story-line">Eiko était curieuse, même si elle ne voulait manifestement pas l&#x27;admettre.</p>
+<p data-original class="story-line">La reine fit quelques pas vers Aren.</p>
+<p data-original class="dialogue">Eiko : « Vous avez traversé plusieurs centaines de kilomètres pour une simple curiosité. »</p>
+<p data-original class="dialogue">Aren : « J’ai fait des voyages plus stupides. »</p>
+<p data-original class="dialogue">Eiko : « J’en suis certaine. »</p>
+<p data-original class="story-line">Un silence.</p>
+<p data-original class="story-line">Puis Eiko s’arrêta devant lui.</p>
+<p data-original class="dialogue">Eiko : « Très bien. »</p>
+<p data-original class="story-line">Aren attendit.</p>
+<p data-original class="dialogue">Eiko : « Vous vouliez me voir. Vous m’avez vue. »</p>
+<p data-original class="dialogue">Aren : « Je vous pensais plus agressive que ça. »</p>
+<p data-original class="dialogue">Eiko : « Vous êtes certain de vouloir continuer ? »</p>
+<p data-original class="dialogue">Aren : « Maintenant que je suis arrivé jusqu&#x27;ici ? Certainement. »</p>
+<p data-original class="story-line">Elle tourna légèrement la tête vers Nox et Void, leur indiquant de rester à distance. Nox recula de quelques pas. Eiko prit sa place et fit venir sa hache dans ses mains, sans la moindre précipitation.</p>
+<p data-original class="story-line">Puis elle fixa Aren.</p>
+<p data-original class="dialogue">Eiko : « Voyons si votre insolence survit à la réalité. »</p>
+<p data-original class="story-line">Aren esquissa un sourire.</p>
+<p data-original class="dialogue">Aren : « Je n&#x27;espérais pas autre chose. »</p>
+<p data-original class="story-line">Derrière la reine, Nox resta parfaitement immobile.</p>
+<p data-original class="story-line">Void ne bougea pas davantage.</p>
+<p data-original class="dialogue">Eiko : « Alors venez... »</p><section class="cue neon-frame" id="musique-6" aria-label="Lecteur : Elsewhere" data-song="Elsewhere" data-src="https://eik0zz.github.io/LaReineDesCendres-AUDIO/elsewhere.mp3"><div class="cue-top"><span class="overline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"/></svg> BANDE-SON <i>06 / 06</i></span><div class="portraits"><span class="portrait-frame portrait-aren"><img src="media/aren.webp" width="44" height="44" loading="lazy" alt="Aren"></span><span class="portrait-frame portrait-nox"><img src="media/nox.webp" width="44" height="44" loading="lazy" alt="Nox"></span><span class="portrait-frame portrait-eiko"><img src="media/eiko.webp" width="44" height="44" loading="lazy" alt="Eiko"></span><span class="portrait-frame portrait-void"><img src="media/void.webp" width="44" height="44" loading="lazy" alt="Void"></span><span class="portrait-frame portrait-carol"><img src="media/carol.webp" width="44" height="44" loading="lazy" alt="Carol"></span></div></div><div class="cue-body">
+<a class="player-play" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/elsewhere.html" aria-label="Lire Elsewhere"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a><div class="song"><h3>Elsewhere</h3><div class="trackbar"><input aria-label="Position dans Elsewhere" type="range" min="0" max="1" value="0" step=".1" data-seek disabled><span data-time>0:00</span></div></div><button class="repeat" type="button" aria-label="Lecture en boucle" aria-pressed="true" data-loop title="Lecture en boucle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 9 3-3 3 3m12 6-3 3-3-3M6 6h11a3 3 0 0 1 3 3m-2 9H7a3 3 0 0 1-3-3"/></svg></button>
+</div><small data-error hidden>Le titre ne s’est pas chargé. <a href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/elsewhere.html">Ouvrir le lecteur d’origine</a></small></section><p data-original class="story-line">Aren resserra sa prise sur son épée. Malgré les douleurs laissées par son affrontement avec Nox, il sourit une dernière fois avant de s&#x27;élancer.</p>
+<p data-original class="story-line">Aren attaqua le premier, sa lame fendant l&#x27;air en direction de l&#x27;épaule d&#x27;Eiko.</p>
+<p data-original class="story-line">Eiko ne recula pas.</p>
+<p data-original class="story-line">Elle fit pivoter sa hache et reçut le coup sur le manche, juste sous la tête de l&#x27;arme. La lame d&#x27;Aren s&#x27;immobilisa net.</p>
+<p data-original class="story-line">Le choc résonna contre les murs de la cour.</p>
+<p data-original class="story-line">Avant qu&#x27;Aren puisse dégager son épée, Eiko tourna les poignets, écarta sa lame et lui porta un coup sec du manche dans les côtes.</p>
+<p data-original class="story-line">Aren chancela sur le côté. Il retrouva son équilibre et revint aussitôt en garde.</p>
+<p data-original class="story-line">Eiko était déjà devant lui. Le manche de sa hache heurta son épaule, puis descendit vers son abdomen avant qu&#x27;il ait pu reculer assez loin.</p>
+<p data-original class="story-line">Aren plia sous l&#x27;impact et céda plusieurs pas. Il leva son épée pour reprendre l&#x27;initiative.</p>
+<p data-original class="story-line">Eiko détourna la lame d&#x27;un mouvement court, puis frappa le poignet qui la tenait avec le bois renforcé de son arme.</p>
+<p data-original class="story-line">Les doigts d&#x27;Aren se desserrèrent presque. Il reprit sa prise, serra les dents et tenta de l&#x27;atteindre par le flanc.</p>
+<p data-original class="story-line">Eiko pivota hors de portée. Sa hache tourna dans ses mains, la lame décrivant un arc précis qu&#x27;Aren suivit malgré lui du regard.</p>
+<p data-original class="story-line">Ce fut pourtant le manche qui le toucha au haut de la poitrine, suffisamment fort pour le repousser contre une colonne. Il y prit appui, le souffle court, avant de glisser sur un genou.</p>
+<p data-original class="story-line">Eiko s&#x27;approchait déjà, sans précipitation. Sa hache restait basse, mais aucun mouvement d&#x27;Aren ne semblait lui échapper.</p>
+<p data-original class="story-line">Aren se redressa avec peine et leva de nouveau son épée. Son regard cherchait encore une ouverture.</p>
+<p data-original class="story-line">Eiko abaissa légèrement sa hache, comme si elle lui en offrait une.</p>
+<p data-original class="story-line">Puis elle s&#x27;élança.</p>
+<p data-original class="story-line">Aren tenta d&#x27;intercepter la frappe. Eiko détourna son épée vers l&#x27;extérieur, frappa son bras avec le manche et profita de son déséquilibre pour lui balayer l&#x27;appui. Il tomba à genoux ; son arme lui échappa et glissa sur la pierre. Il voulut se redresser, mais Eiko était déjà près de lui.</p>
+<p data-original class="story-line">La lame de sa hache s&#x27;arrêta contre sa gorge, sans entamer sa peau.</p>
+<p data-original class="story-line">Aren resta immobile.</p>
+<p data-original class="story-line">Puis il souffla.</p>
+<p data-original class="dialogue">Aren : « Je suppose que j&#x27;ai ma réponse. »</p>
+<p data-original class="story-line">Eiko abaissa lentement son arme. </p>
+<p data-original class="story-line">Aren ramassa son épée, tombée à quelques pas, puis se redressa avec difficulté. Une douleur dans les côtes lui arracha une grimace, mais il finit par retrouver son sourire, comme si la correction qu&#x27;il venait de recevoir n&#x27;avait rien entamé de son enthousiasme.</p>
+<p data-original class="story-line">Eiko l&#x27;observait en silence.</p>
+<p data-original class="story-line">Il avait perdu, et pourtant rien dans son attitude ne laissait deviner la moindre amertume. Il ne cherchait ni excuse ni consolation. Lorsqu&#x27;il croisa son regard, il lui adressa même un sourire amusé, auquel elle répondit sans vraiment y penser.</p>
+<p data-original class="story-line">Ce fut elle, cette fois, qui en fut surprise.</p>
+<p data-original class="story-line">Elle avait l&#x27;habitude qu&#x27;on baisse les yeux devant elle, qu&#x27;on mesure ses paroles ou qu&#x27;on attende sa permission pour parler. Aren, lui, semblait avoir oublié tout cela. Malgré ses blessures, il se tenait devant elle avec un naturel désarmant, et Eiko découvrit qu&#x27;elle n&#x27;avait aucune envie de le rappeler à l&#x27;ordre.</p>
+<p data-original class="dialogue">Eiko : « Vous êtes courageux. »</p>
+<p data-original class="dialogue">Aren : « Un bien beau compliment qui me va droit au coeur. »</p>
+<p data-original class="dialogue">Eiko : « Ne vous y habituez pas. »</p>
+<p data-original class="story-line">Aren esquissa un sourire.</p>
+<p data-original class="dialogue">Aren : « Alors... qu&#x27;est-ce que vous allez faire de moi ? »</p>
+<p data-original class="story-line">Eiko resta silencieuse quelques secondes, puis rangea sa hache.</p>
+<p data-original class="dialogue">Eiko : « Vous êtes libre de partir. »</p>
+<p data-original class="story-line">Aren releva les yeux. Il regarda les gardiens derrière elle, puis reporta son attention sur la reine.</p>
+<p data-original class="dialogue">Aren : « Vous me laissez repartir ? »</p>
+<p data-original class="dialogue">Eiko : « Je n&#x27;ai aucune raison de vous retenir. »</p>
+<p data-original class="story-line">Elle marqua une courte pause avant d&#x27;ajouter :</p>
+<p data-original class="dialogue">Eiko : « Vous êtes un bon élément pour Obsidia. Vous savez vous battre. Vous avez du courage. Et vous avez survécu à votre première rencontre avec Nox. »</p>
+<p data-original class="story-line">Aren sembla apprécier le compliment, même s&#x27;il s&#x27;efforça de ne pas trop le montrer.</p>
+<p data-original class="dialogue">Aren : « Je ferai en sorte de ne pas vous décevoir. »</p>
+<p data-original class="dialogue">Eiko : « Ne recommencez simplement pas. »</p>
+<p data-original class="dialogue">Aren : « Quoi donc ? »</p>
+<p data-original class="dialogue">Eiko : « Provoquer mes gardiens. »</p>
+<p data-original class="story-line">Aren eut un petit rire.</p>
+<p data-original class="story-line">Eiko baissa légèrement la tête, amusée malgré elle.</p>
+<p data-original class="story-line">Il y avait longtemps qu&#x27;une rencontre ne lui avait paru aussi simple. Elle n&#x27;avait pas eu à chercher ses mots, à peser chacune de ses réponses ni à se soucier de l&#x27;impression qu&#x27;elle donnait. Cet étranger, qu&#x27;elle avait d&#x27;abord jugé insolent, venait de lui offrir quelques minutes d&#x27;une légèreté qu&#x27;elle ne connaissait presque plus.</p>
+<p data-original class="story-line">Et tandis qu&#x27;Aren se préparait à partir, elle chercha un instant quelque chose à lui dire.</p>
+<p data-original class="story-line">N&#x27;importe quoi, pourvu qu&#x27;il reste encore un peu.</p>
+<p data-original class="story-line">À son cou, le pétale de cristal se réchauffa doucement contre sa peau. </p>
+<p data-original class="story-line">Eiko sentit cette chaleur familière, puis quelque chose changea.</p>
+<p data-original class="story-line">Un froid soudain lui traversa la poitrine. Son souffle se suspendit, et la douceur de l&#x27;instant s&#x27;évanouit, emportée par une tristesse dont elle ne comprenait pas la violence. Elle porta instinctivement une main contre elle, là où reposait le cristal.</p>
+<p data-original class="story-line">Son sourire disparut.</p>
+<p data-original class="story-line">Autour d&#x27;elle, la cour était demeurée paisible. Quelques témoins de la scène échangeaient à voix basse près de la galerie. Carol se tenait toujours à distance, auprès des gardiens. Rien ne justifiait cette peine qui venait de l&#x27;envahir. </p>
+<p data-original class="story-line">Eiko recula d&#x27;un pas.</p>
+<p data-original class="story-line">Elle aurait voulu reprendre la conversation. Mais les mots lui manquaient, et plus elle cherchait à repousser ce malaise, moins elle parvenait à retrouver son calme.</p>
+<p data-original class="story-line">Alors elle redressa la tête, retrouvant tant bien que mal son expression habituelle.</p>
+<p data-original class="dialogue">Eiko : « Rentrez chez vous, Aren. »</p>
+<p data-original class="story-line">Aren fronça légèrement les sourcils. Le changement avait été trop brusque pour lui échapper.</p>
+<p data-original class="dialogue">Aren : « Quelque chose ne va pas, Votre Majesté ? »</p>
+<p data-original class="story-line">Eiko détourna les yeux.</p>
+<p data-original class="dialogue">Eiko : « Ne posez pas de questions et partez. »</p>
+<p data-original class="story-line">Aren hésita. Il semblait vouloir ajouter quelque chose, mais se ravisa devant le silence de la jeune femme. Il inclina légèrement la tête.</p>
+<p data-original class="dialogue">Aren : « Très bien, Votre Majesté. »</p>
+<p data-original class="story-line">Il rengaina son épée et quitta la cour.</p>
+<p data-original class="story-line">Eiko le regarda s&#x27;éloigner, sans chercher à le retenir.</p>
+<p data-original class="story-line">Quelques instants plus tôt, elle aurait aimé que cette rencontre ne s&#x27;achève pas si vite. À présent, alors que les pas d&#x27;Aren s&#x27;effaçaient derrière les portes, elle ne savait même plus pourquoi elle l&#x27;avait renvoyé.</p>
+<p data-original class="story-line">Le froid s&#x27;était atténué, mais la tristesse demeurait.</p>
+<p data-original class="story-line">Eiko resta seule au milieu de cette cour pourtant pleine de monde, avec le souvenir d&#x27;un sourire qu&#x27;elle aurait voulu garder un peu plus longtemps.</p>
+<p data-original class="story-line">Elle inspira lentement, redressa les épaules et se détourna à son tour.</p>
+<p data-original class="fin">Fin de la partie I </p>
+<figure class="story-art"><a href="media/le-duel.webp" class="view-art" aria-label="Agrandir : La cour du palais"><img src="media/le-duel.webp" alt="Eiko fait face à Aren dans la cour du palais. Carol et les gardiens sont derrière eux." width="1280" height="960" loading="lazy" decoding="async"></a><figcaption>La cour du palais</figcaption></figure>
+<figure class="story-art story-map"><a href="media/carte-obsidia.webp" class="view-art" aria-label="Agrandir : Carte nocturne d’Obsidia"><img src="media/carte-obsidia.webp" alt="Carte nocturne illustrée de la cité circulaire d’Obsidia." width="1280" height="853" loading="lazy" decoding="async"></a><figcaption>Carte nocturne d’Obsidia</figcaption></figure></article></div>
+ <aside id="desktop-audio" aria-label="Lecteur de suivi"><div id="now" class="now-stack" hidden>
+ <picture class="now-art"><source media="(prefers-reduced-motion: reduce)" srcset="media/casques.webp"><img src="media/eiko-carol.gif" width="507" height="505" alt="Eiko et Carol écoutent la musique, au milieu des néons." loading="lazy"></picture>
+ <div class="now neon-frame" aria-label="Musique en cours">
+ <button type="button" class="now-play" aria-label="Mettre en pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
+ <div class="now-name"><span>EN COURS</span><strong></strong><a href="#musique-1" title="Revenir au lecteur" aria-label="Revenir au lecteur">↗</a></div>
+ <label class="volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12h3v7H5a1 1 0 0 1-1-1v-6Zm16 0h-3v7h2a1 1 0 0 0 1-1v-6Z"/></svg><input type="range" min="0" max="100" value="45" aria-label="Volume de la musique"></label>
+ <button type="button" class="now-stop" aria-label="Arrêter la musique" title="Arrêter la musique">×</button>
+ <i aria-hidden="true" class="now-progress"></i>
+</div></div></aside></div>
+ <div id="reading-end" class="reading-end">
+ <section class="orientation neon-frame" id="sommaire" aria-labelledby="titres"><div class="orientation-head"><p class="overline">ARCHIVES DE LECTURE</p><h2 id="titres">Choisir un épisode</h2></div>
+   <nav class="chapter-nav" aria-label="Sommaire de la Partie I"><a href="#prologue"><span>00</span>Prologue</a><a href="#la-reine"><span>01</span>La reine</a><a href="#celui-qui-arrivait"><span>02</span>Celui qui arrivait de loin</a><a href="#les-ombres"><span>03</span>Les ombres d’Obsidia</a><a href="#la-reine-et-letranger"><span>04</span>La reine et l’étranger</a></nav>
+   <div class="text-controls mobile-text" aria-label="Taille du texte"><button type="button" data-size="-1" aria-label="Réduire le texte">A−</button><button type="button" data-size="1" aria-label="Agrandir le texte">A+</button></div>
+  </section>
+ <div class="outro neon-frame">
+  <div class="outro-cover"><picture><source media="(max-width:650px)" srcset="media/couverture-compact.webp"><img src="media/couverture.webp" width="1280" height="960" loading="lazy" alt="Couverture de La Reine des Cendres."></picture></div>
+  <div><p class="overline">LE RÉCIT CONTINUE</p><h2>Partie II</h2><p>Les Fissures du silence</p><div class="hero-actions"><a class="primary" href="https://sites.google.com/view/lareinedescendres/partie-2">Lire la Partie II</a><a class="secondary" href="https://www.youtube.com/watch?v=oTN6cGmH2yM&amp;list=PLS2eu9_nYmvg&amp;pp=sAgC">Playlist complète</a></div></div>
+ </div>
+ </div>
+</main>
+<footer class="site-footer"><a href="#accueil" class="wordmark"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M14 2 24 14 14 26 4 14 14 2Zm0 6 5 6-5 6-5-6 5-6Z"/><path d="M14 2v3m0 18v3M4 14h3m14 0h3"/></svg> <span>Eik0z</span></a><nav aria-label="Liens d’Eik0z"><a href="https://www.youtube.com/@Eik0zXIII">YouTube</a><a href="https://www.instagram.com/mreik0z69/">Instagram</a><a href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/arene-des-cendres.html" target="_blank" rel="noopener">L’Arène des Cendres</a></nav></footer>
+<audio id="sound" preload="none" loop></audio>
+<dialog id="image-modal" aria-label="Agrandissement de l’illustration"><button type="button" class="close-image" aria-label="Fermer">×</button><img alt=""></dialog>
+<template id="play-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></template><template id="pause-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></template>
+</body></html>

@@ -1,0 +1,20 @@
+/* A compact two-letter language control that fits beside the arena link. */
+.language-switch[hidden]{display:none}
+.language-switch{
+ display:inline-flex;align-items:center;justify-content:center;gap:.22rem;flex:none;
+ min-height:2.75rem;padding:.25rem .4rem;border:1px solid #68cad38a;border-radius:4px;
+ background:#0b1525;color:#c5b7d1;cursor:pointer;font:700 .77rem/1 var(--signal,system-ui);
+ white-space:nowrap;letter-spacing:.04em;
+}
+.language-switch [data-active]{color:#a7faff;text-shadow:0 0 .45rem #4fd3f2a0}
+.language-switch .language-separator{color:#a492b6}
+.language-switch:hover{border-color:#9ef9ff}
+.language-switch:focus-visible{outline:2px solid #9ef9ff;outline-offset:3px}
+@media(max-width:420px){
+ .header .header-wrap,.header nav{gap:.42rem}
+ .header .wordmark{gap:.38rem}
+ .header .wordmark svg{width:24px;height:24px;flex:none}
+ .header nav .header-arena{padding-inline:.4rem}
+}
+/* Locale changes restore their own reading anchor instead of using Chrome's. */
+html[data-obsidia-localizing],html[data-obsidia-localizing] body{overflow-anchor:none}
