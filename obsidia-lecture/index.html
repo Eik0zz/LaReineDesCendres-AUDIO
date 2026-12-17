@@ -11,14 +11,27 @@
 <link rel="stylesheet" href="obsidia-gothique.css?v=12">
 <link rel="stylesheet" href="locale.css?v=14">
 <script src="story-en.js?v=14" defer></script>
-<script src="locale.js?v=14" defer></script>
+<script src="locale.js?v=17" defer></script>
 <script src="reader.js?v=14" defer></script>
 <style>
-.hero-title-line{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:clamp(.85rem,2.1vw,1.8rem);row-gap:.7rem}
-.hero-title-line .hero-arena{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin:0 0 .35rem;padding:.45rem .75rem;max-width:100%;border:1px solid #74ecfa;border-radius:4px;background:linear-gradient(115deg,#102634,#150f29);color:#eafaff;text-decoration:none;font:700 .78rem/1.3 var(--signal,system-ui);letter-spacing:.045em;box-shadow:0 0 14px #54dbea50}
-.hero-title-line .hero-arena svg{flex:none;color:#91f5ff}
-.hero-title-line .hero-arena:hover,.hero-title-line .hero-arena:focus-visible{outline:2px solid #adf8fe;outline-offset:3px;background:#1f3651}
-@media(max-width:620px){.hero-title-line{display:block}.hero-title-line .hero-arena{margin:.65rem 0 0}}
+.entry-launch{gap:.65rem}
+.entry-launch .hero-arena{display:inline-flex;align-items:center;gap:.64rem;min-height:66px;padding:.44rem .82rem .44rem .53rem;color:#ffe8fc;background:linear-gradient(115deg,#291536,#231027 65%,#431645);border:1px solid #f88ad9;border-radius:4px;text-decoration:none;box-shadow:inset 0 0 16px #f473da38,0 0 16px #eb5dd947;transition:background .16s,box-shadow .16s}
+.entry-launch .game-pad{display:grid;place-items:center;flex:none;width:39px;height:39px;border:1px solid #ed9de087;border-radius:4px;background:#100b20;color:#ffabe7}
+.entry-launch .game-text{display:grid;gap:.2rem;min-width:0}
+.entry-launch .game-text strong{font:700 .88rem/1.05 var(--signal,system-ui);letter-spacing:.14em;text-transform:uppercase}
+.entry-launch .game-text small{font:700 .68rem/1.18 var(--signal,system-ui);color:#efc9ed}
+.entry-launch .hero-arena:hover,.entry-launch .hero-arena:focus-visible{outline:2px solid #ffd1f4;outline-offset:3px;background:#48214f;box-shadow:0 0 17px #e888d886}
+@media(max-width:620px){
+ .entry-launch{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.15fr) auto;gap:.4rem;width:min(100%,390px)}
+ .entry-launch #start-reading.launch-prologue{min-width:0;min-height:56px;padding:.53rem .36rem .53rem .61rem}
+ .entry-launch #start-reading.launch-prologue span{font-size:.53rem;letter-spacing:.11em}
+ .entry-launch #start-reading.launch-prologue strong{font-size:clamp(1.08rem,4.4vw,1.54rem)}
+ .entry-launch .hero-arena{min-width:0;min-height:56px;padding:.3rem .28rem;gap:.28rem}
+ .entry-launch .game-pad{width:26px;height:26px}
+ .entry-launch .game-pad svg{width:21px;height:21px}
+ .entry-launch .game-text strong{font-size:.72rem;letter-spacing:.06em}
+ .entry-launch .game-text small{font-size:.58rem}
+}
 </style>
 </head>
 <body>
@@ -36,13 +49,10 @@
   </div>
   <div class="hero-inner">
    <p class="overline hero-kicker">PARTIE I <i> / </i> AN 2654</p>
-   <div class="hero-title-line">
-    <h1 id="titre"><span>La Reine</span><em>des Cendres</em></h1>
-    <a class="hero-arena" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/arene-des-cendres.html" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.5 8h9a4 4 0 0 1 4 3l1.2 4.5a2.1 2.1 0 0 1-3.5 2l-2.5-2.1H8.3l-2.5 2.1a2.1 2.1 0 0 1-3.5-2L3.5 11a4 4 0 0 1 4-3Z"/><path d="M8 10.5v4m-2-2h4m5.5 0h1m1.5 1.4h1"/></svg><span>L’Arène des Cendres</span></a>
-   </div>
+   <h1 id="titre"><span>La Reine</span><em>des Cendres</em></h1>
    <div class="hero-loc"><b>OBSIDIA</b><i></i></div>
    <p class="hero-quote">On disait que le monde était mort deux fois.</p>
-   <div class="hero-actions entry-launch"><button type="button" class="primary launch-prologue" id="start-reading" aria-controls="reading-area" aria-expanded="false" hidden><span>Commencer</span><strong>Le prologue</strong></button><button type="button" class="language-switch" id="language-switch" aria-label="Lire en anglais" hidden><span data-language="fr" aria-hidden="true">FR</span><span class="language-separator" aria-hidden="true">/</span><span data-language="en" aria-hidden="true">EN</span></button><noscript><a class="primary" href="#prologue">Lire le prologue</a></noscript></div>
+   <div class="hero-actions entry-launch"><button type="button" class="primary launch-prologue" id="start-reading" aria-controls="reading-area" aria-expanded="false" hidden><span>Commencer</span><strong>Le prologue</strong></button><a class="hero-arena" href="https://eik0zz.github.io/LaReineDesCendres-AUDIO/arene-des-cendres.html" target="_blank" rel="noopener"><span class="game-pad" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8h9a4 4 0 0 1 4 3l1.2 4.5a2.1 2.1 0 0 1-3.5 2l-2.5-2.1H8.3l-2.5 2.1a2.1 2.1 0 0 1-3.5-2L3.5 11a4 4 0 0 1 4-3Z"/><path d="M8 10.5v4m-2-2h4"/><circle cx="16.4" cy="12.2" r=".65"/><circle cx="18.3" cy="13.8" r=".65"/></svg></span><span class="game-text"><strong>Jouer</strong><small>L’Arène des Cendres</small></span></a><button type="button" class="language-switch" id="language-switch" aria-label="Lire en anglais" hidden><span data-language="fr" aria-hidden="true">FR</span><span class="language-separator" aria-hidden="true">/</span><span data-language="en" aria-hidden="true">EN</span></button><noscript><a class="primary" href="#prologue">Lire le prologue</a></noscript></div>
    <span class="hero-credit">Eik0z</span>
    <img class="content-advisory" src="media/avertissement-16.png" width="660" height="134" alt="+16. Explicit Content : dépression, langage grossier et peur psychologique.">
   </div>

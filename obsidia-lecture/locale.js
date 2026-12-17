@@ -11,6 +11,7 @@
   'La Reine':'The Queen',
   'des Cendres':'of Ashes',
   'Commencer':'Begin',
+  'Jouer':'Play',
   'Le prologue':'The Prologue',
   'Lire le prologue':'Read the prologue',
   'Voir l’image en grand':'View full image',
@@ -41,7 +42,7 @@
   'Les Fissures du silence':'Cracks in the Silence',
   'Lire la Partie II':'Read Part II (in French)',
   'Playlist complète':'Full playlist',
-  'L’Arène des Cendres':'L’Arène des Cendres (game)'
+  'L’Arène des Cendres':'L’Arène des Cendres'
  }));
  const labels = new Map(Object.entries({
   'Partie I, Obsidia. Édition de lecture illustrée et musicale de La Reine des Cendres, par Eik0z.':'Part I: Obsidia. An illustrated edition of The Queen of Ashes by Eik0z, with a soundtrack.',
