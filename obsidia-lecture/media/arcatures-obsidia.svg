@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="216" viewBox="0 0 520 216" fill="none">
+ <defs>
+  <linearGradient id="metal" x1="25" y1="0" x2="501" y2="158" gradientUnits="userSpaceOnUse"><stop stop-color="#251130"/><stop offset=".45" stop-color="#773fa0"/><stop offset=".73" stop-color="#b83d97"/><stop offset="1" stop-color="#5a54aa"/></linearGradient>
+  <linearGradient id="pane" x1="358" y1="23" x2="351" y2="221" gradientUnits="userSpaceOnUse"><stop stop-color="#53176e"/><stop offset=".75" stop-color="#170b2a" stop-opacity=".05"/></linearGradient>
+  <linearGradient id="light" x1="278" y1="0" x2="480" y2="201" gradientUnits="userSpaceOnUse"><stop stop-color="#ed77ff"/><stop offset=".54" stop-color="#bb54fb"/><stop offset="1" stop-color="#5ee2f8"/></linearGradient>
+  <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h12v12" stroke="#ae71d0" stroke-opacity=".14"/></pattern>
+ </defs>
+ <path d="M120 216v-52l28-28h41v-21l23-23h93l13-13h189v137" fill="url(#grid)" stroke="#783c9b" stroke-opacity=".35"/>
+ <path d="M265 216v-83c0-49 57-79 88-118 31 39 88 69 88 118v83M282 216v-83c0-41 47-65 71-93 24 28 71 52 71 93v83" stroke="url(#metal)" stroke-width="2"/>
+ <path d="M293 216v-79c0-39 42-60 60-84 18 24 60 45 60 84v79z" fill="url(#pane)" stroke="url(#light)" stroke-opacity=".78"/>
+ <path d="M306 216v-67c0-28 29-49 47-67 18 18 47 39 47 67v67M319 216v-61c0-22 19-40 34-55 15 15 34 33 34 55v61M353 100v114M294 152h118m-108 24h100m-90 18h79" stroke="url(#metal)"/>
+ <path d="M353 45l7 13-7 13-7-13zm-14 106 14-24 14 24-14 24zm8 0 6-10 6 10-6 10z" stroke="#c6a9ff" stroke-width="1.5"/>
+ <path d="M353 145l4 6-4 6-4-6z" fill="#8ef4ff"/>
+ <path d="M200 216v-58l64-65m-45 123v-60l44-45m192 105v-61l29-30 29 30v61m-46 0v-55l17-19 17 19v55M185 216v-22l-19-19 19-20 15 16" stroke="url(#metal)"/>
+ <path d="M210 216v-38l23-25h35m175 8 21-22h56m-82 40 14-14h68M242 191h15m201 2h19" stroke="#7eeafb" stroke-opacity=".68"/>
+ <path d="M236 141h20l16-16m156 69h28l11-10m-297-27h20l11-11" stroke="#f363c4" stroke-opacity=".76" stroke-width="2"/>
+ <path d="M6 203h60l15-14h50l37-36M97 216l19-20h35l26-25" stroke="#ad76dc" stroke-opacity=".38"/>
+</svg>
